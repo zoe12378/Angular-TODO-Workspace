@@ -1,0 +1,11 @@
+<form [formGroup]="todoForm">
+    <p>任務名稱</p>
+    <input type = "text" formControlName="thing">
+    <p>完成狀態</p>
+    <input type = "checkbox" formControlName="completed">
+    <p>目前表單的值</p>
+    <pre>{{todoForm.value | json }}</pre>
+    <button type="button" (click)="setExample()">設定範例</button>
+    <button type="button" (click)="clearTask()">清除</button>
+    <button type="button" (click)="updateTaskName()">修改任務名稱</button>
+</form>

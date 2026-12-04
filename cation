@@ -1,0 +1,16 @@
+warning: in the working copy of 'src/app/todo-footer/todo-footer.html', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/app/todo-footer/todo-footer.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/app/todo-input/todo-input.html', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/app/todo-input/todo-input.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/app/todo-item/todo-item.ts', LF will be replaced by CRLF the next time Git touches it
+ src/app/app.css                      |  19 [31m-----[m
+ src/app/app.html                     |  41 [32m++++[m[31m-------[m
+ src/app/app.routes.ts                |  16 [32m++++[m[31m-[m
+ src/app/app.ts                       | 136 [32m++[m[31m---------------------------------[m
+ src/app/todo-footer/todo-footer.html |   1 [32m+[m
+ src/app/todo-footer/todo-footer.ts   |   9 [32m++[m[31m-[m
+ src/app/todo-input/todo-input.html   |   6 [32m+[m[31m-[m
+ src/app/todo-input/todo-input.ts     |  25 [32m++++[m[31m---[m
+ src/app/todo-item/todo-item.html     |  12 [32m++[m[31m--[m
+ src/app/todo-item/todo-item.ts       |   3 [32m+[m[31m-[m
+ 10 files changed, 70 insertions(+), 198 deletions(-)

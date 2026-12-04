@@ -52,6 +52,7 @@
             </button>
 
         </div>
+        <button (click) = "onResetTodos()">重設所有任務</button>
 
         <!-- 有已完成任務時，才顯示刪除按鈕 -->
         @if (completedCount !== 0) {

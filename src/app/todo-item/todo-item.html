@@ -56,18 +56,23 @@
       >
         {{ todo.thing }}
       </span>
+      
 
     </label>
 
     <!-- 【新增】任務操作按鈕容器 -->
     <div class="todo-actions">
 
+      <button 
+        [routerLink]="['/todos', todo.id]">
+        查看
+      </button>
+
       <!-- 編輯任務 -->
       <button
         class="edit-btn"
         type="button"
-        (click)="onEdit()"
-      >
+        (click)="onEdit()">
         編輯
       </button>
 
@@ -75,8 +80,7 @@
       <button
         class="delete-btn"
         type="button"
-        (click)="onDelete()"
-      >
+        (click)="onDelete()">
         刪除
       </button>
 

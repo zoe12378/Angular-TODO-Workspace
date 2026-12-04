@@ -1,8 +1,9 @@
 import { Component,EventEmitter,Input,Output } from '@angular/core';
 import { TODO } from '../@models/todo.model';
+import { RouterLink } from '@angular/router';
 
 @Component({
-  imports: [],
+  imports: [RouterLink],
   selector: 'app-todo-item',
   styleUrl: './todo-item.css',
   templateUrl: './todo-item.html',

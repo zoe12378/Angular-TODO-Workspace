@@ -12,18 +12,18 @@
         <!-- 任務輸入框 -->
         <input
             id="todoInput"
-            #todoInput
             class="task-input"
             type="text"
             placeholder="今天想完成什麼？"
-            (keyup.enter)="onAdd(todoInput.value) && (todoInput.value = '')"
+            [formControl]="taskName"
+            (keyup.enter)="onAdd()"
         >
 
         <!-- 新增任務按鈕 -->
         <button
             class="add-btn"
             type="button"
-            (click)="onAdd(todoInput.value) && (todoInput.value = '')"
+            (click)="onAdd()"
         >
             <span>新增任務</span>
             <span aria-hidden="true">＋</span>

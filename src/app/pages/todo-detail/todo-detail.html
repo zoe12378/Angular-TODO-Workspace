@@ -1,0 +1,8 @@
+@if(todo !== undefined) {
+  <h2>{{ todo.id }}</h2>
+  <p>{{ todo.thing }}</p>
+  <p>{{ todo.completed ? '已完成' : '未完成' }}</p>
+}@else {
+  <p>找不到這筆任務</p>
+}
+<a routerLink="/todos">返回任務列表</a>

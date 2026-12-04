@@ -14,12 +14,19 @@ export class TodoFooter {
   @Input({required:true}) activeCount !: number;
   @Output() statusChange = new EventEmitter<todoStatus>();
   @Output() deleteCompleted = new EventEmitter<void>();
-  
+  @Output() resetTodos = new EventEmitter<void>();
+
   onStatusChange(status: todoStatus){
     this.statusChange.emit(status);
   }
   onDeleteCompleted(){
     this.deleteCompleted.emit();
+  }
+  onResetTodos(){
+    const result = confirm('確定要重設所有任務嗎？');
+    if(result){
+      this.resetTodos.emit();
+    }
   }
 
 }

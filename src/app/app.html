@@ -1,34 +1,19 @@
-<main class="app-shell">
-  
-  <app-todo-header [title]="title"></app-todo-header>
+<!-- 【新增】網站主要導覽列 -->
+<nav class="main-nav">
 
-  <section class="todo-workspace">
+  <!-- 點擊後顯示 Home 頁面 -->
+  <a routerLink="/">首頁</a>
 
-    <app-todo-input (addTodo) = "add($event)"></app-todo-input>
+  <!-- 點擊後顯示 TodoPage 頁面 -->
+  <a routerLink="/todos">任務頁</a>
 
-    <app-todo-footer
-    [activeCount]="activeCount()"
-    [completedCount]="completedCount()"
-    [nowStatus]="nowStatus()"
-    (statusChange)="changeStatus($event)"
-    (deleteCompleted)="deleteCompleted()"
-    ></app-todo-footer>
+  <!-- 點擊後顯示 FormPractice 頁面 -->
+  <a routerLink="/form-practice">表單練習頁</a>
 
-    <app-todo-list
-      [todoList] = "filterTodoList()"
-      [allCompleted] = "allCompleted"
-      (changeAllCheckbox) = "changeAllCheckbox()"
-      (toggleTodo) = "changeCheckbox($event)"
-      (deleteTodo) = "delete($event)"
-      (updateTodo)="update($event.id,$event.value)"
-      (cancelUpdateTodo)="cancelUpdate($event)"
-      (editTodo)="edit($event)"></app-todo-list>
+  <!-- 點擊後顯示 Settings 頁面 -->
+  <a routerLink="/settings">設定頁</a>
 
-  </section>
+</nav>
 
-</main>
-
-
-
-
-
+<!-- 【新增】Router 在這個位置顯示目前路由的元件 -->
+<router-outlet></router-outlet>
