@@ -1,19 +1,35 @@
-<!-- 【新增】網站主要導覽列 -->
+
+<!-- 網站主要導覽列 -->
 <nav class="main-nav">
 
-  <!-- 點擊後顯示 Home 頁面 -->
+  <!-- 首頁 -->
   <a routerLink="/">首頁</a>
 
-  <!-- 點擊後顯示 TodoPage 頁面 -->
+  <!-- 任務管理頁 -->
   <a routerLink="/todos">任務頁</a>
 
-  <!-- 點擊後顯示 FormPractice 頁面 -->
+  <!-- 表單練習頁 -->
   <a routerLink="/form-practice">表單練習頁</a>
 
-  <!-- 點擊後顯示 Settings 頁面 -->
+  <!-- 設定頁 -->
   <a routerLink="/settings">設定頁</a>
+
+  <!-- 【新增】根據登入狀態顯示不同操作 -->
+  @if (isLoggedIn()) {
+
+    <!-- 【新增】已登入時顯示登出按鈕 -->
+    <button type="button" (click)="logout()">
+      登出
+    </button>
+
+  } @else {
+
+    <!-- 【新增】未登入時顯示登入連結 -->
+    <a routerLink="/login">登入</a>
+
+  }
 
 </nav>
 
-<!-- 【新增】Router 在這個位置顯示目前路由的元件 -->
+<!-- Angular Router 顯示目前頁面的元件 -->
 <router-outlet></router-outlet>

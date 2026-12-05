@@ -1,6 +1,8 @@
 import { TestBed } from '@angular/core/testing'; // 匯入 Angular 測試工具
-import { provideRouter } from '@angular/router'; // 【新增】提供測試環境所需的 Router
+import { provideRouter, Router } from '@angular/router'; // 【新增】提供測試環境所需的 Router
 import { App } from './app'; // 匯入要測試的 App 根元件
+import { AuthService } from './@service/auth.service'; // 【新增】取得登入狀態服務
+import { vi } from 'vitest'; // 【新增】使用 Vitest 模擬導覽方法
 
 describe('App Root Component', () => { // 定義 App 測試群組
 
@@ -46,5 +48,33 @@ describe('App Root Component', () => { // 定義 App 測試群組
 
     expect(outlet).not.toBeNull(); // 確認路由顯示區存在
   }); // 結束測試
+
+
+  it('登入後點擊登出，應清除登入狀態並返回登入頁', () => { // 【新增】驗證登出功能
+
+    const fixture = TestBed.createComponent(App); // 【新增】建立 App 元件
+    const authService = TestBed.inject(AuthService); // 【新增】取得模擬登入服務
+    const router = TestBed.inject(Router); // 【新增】取得 Angular Router
+
+    const navigateSpy = vi.spyOn(router, 'navigate').mockResolvedValue(true); // 【新增】模擬路由導覽，避免測試依賴真實頁面
+
+    authService.login(); // 【新增】先模擬使用者登入
+    fixture.detectChanges(); // 【新增】更新導覽列畫面
+
+    const element = fixture.nativeElement as HTMLElement; // 【新增】取得元件 HTML
+    const logoutButton = element.querySelector('button') as HTMLButtonElement; // 【新增】尋找登出按鈕
+
+    expect(logoutButton).toBeTruthy(); // 【新增】確認登入後顯示登出按鈕
+    expect(logoutButton.textContent?.trim()).toBe('登出'); // 【新增】確認按鈕文字
+
+    logoutButton.click(); // 【新增】模擬使用者點擊登出
+    fixture.detectChanges(); // 【新增】重新更新畫面
+
+    expect(authService.isLoggedIn()).toBe(false); // 【新增】確認登入狀態已清除
+    expect(navigateSpy).toHaveBeenCalledWith(['/login']); // 【新增】確認導向登入頁
+    expect(element.querySelector('a[href="/login"]')).not.toBeNull(); // 【新增】確認登出後顯示登入連結
+
+  }); // 【新增】結束登出測試
+
 
 }); // 結束測試群組
