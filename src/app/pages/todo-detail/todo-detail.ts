@@ -1,50 +1,33 @@
-// 取得 Angular 依賴的工具
-import { Component, inject } from '@angular/core';
 
-// 取得目前的路由資訊
-import { ActivatedRoute, RouterLink } from '@angular/router';
+import { Component, computed, inject } from '@angular/core'; // 匯入 Angular 元件、computed 及依賴注入工具
+import { toSignal } from '@angular/core/rxjs-interop'; // 【新增】將路由 Observable 轉換成 Signal
+import { ActivatedRoute, RouterLink } from '@angular/router'; // 匯入路由資訊及 RouterLink
+import { TodoService } from '../../@service/todo.service'; // 匯入任務管理 Service
 
-// 匯入我們第三週建立的 TodoService
-import { TodoService } from '../../@service/todo.service';
+@Component({ // 定義任務詳情元件
+  selector: 'app-todo-detail', // 指定元件標籤
+  imports: [RouterLink], // 註冊路由連結
+  styleUrl: './todo-detail.css', // 指定 CSS 樣式
+  templateUrl: './todo-detail.html', // 指定 HTML 模板
+}) // 結束元件設定
+export class TodoDetail { // 定義任務詳情頁
 
-// 匯入 TODO 型別
-import { TODO } from '../../@models/todo.model';
+  private readonly route = inject(ActivatedRoute); // 取得目前的路由資訊
+  private readonly todoService = inject(TodoService); // 取得共用任務 Service
 
-@Component({
-  imports: [RouterLink],
-  selector: 'app-todo-detail',
-  styleUrl: './todo-detail.css',
-  templateUrl: './todo-detail.html',
-})
-export class TodoDetail {
+  private readonly routeParams = toSignal(this.route.paramMap); // 【新增】持續監聽網址參數並轉換為 Signal
 
-  constructor() {
-    this.loadTodo();
-  }
+  readonly loading = this.todoService.loading; // 取得 API 載入狀態
+  readonly errorMessage = this.todoService.errorMessage; // 取得 API 錯誤訊息
 
-  // 取得目前路由的資訊
-  private route = inject(ActivatedRoute);
+  readonly todo = computed(() => { // 【修改】同時追蹤路由參數與任務清單
 
-  // 取得共用的 Todo 資料
-  private todoService = inject(TodoService);
+    const id = this.routeParams()?.get('id'); // 【修改】從路由 Signal 取得最新任務 ID
 
-  todo: TODO | undefined;
+    if (!id) return undefined; // 找不到有效 ID 時不顯示任務
 
-  loadTodo(){
-    // 取得目前的 Todo ID
-    const todoId = this.route.snapshot.paramMap.get('id');
-    if(todoId === null) {
-      this.todo = undefined;
-      return;
-    }
-    const NumberTodoId = Number(todoId);
-    const isValidId = Number.isSafeInteger(NumberTodoId)
-      && NumberTodoId > 0;
-    if(!isValidId) {
-      this.todo = undefined;
-    }else{
-      this.todo = this.todoService.todoList().find(item => 
-        item.id === NumberTodoId);
-    }
-  }
-}
+    return this.todoService.todoList().find(item => item.id === id); // 根據最新 ID 尋找任務
+
+  }); // 結束 computed
+
+} // 結束 TodoDetail

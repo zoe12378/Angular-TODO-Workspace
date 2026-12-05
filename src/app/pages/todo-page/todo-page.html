@@ -1,29 +1,73 @@
+
+<!-- Todo 頁面主要容器 -->
 <main class="app-shell">
-  
+
+  <!-- 保留原本的標題元件 -->
   <app-todo-header [title]="title"></app-todo-header>
 
+  <!-- Todo 工作區 -->
   <section class="todo-workspace">
 
-    <app-todo-input (addTodo) = "add($event)"></app-todo-input>
+    <!-- 【新增】手動重新整理 API 資料 -->
+    <button
+      type="button"
+      [disabled]="loading() || saving()"
+      (click)="reload()"
+    >
+      重新讀取任務
+    </button>
 
-    <app-todo-footer
-    [activeCount]="activeCount()"
-    [completedCount]="completedCount()"
-    [nowStatus]="nowStatus()"
-    (statusChange)="changeStatus($event)"
-    (deleteCompleted)="deleteCompleted()"
-    (resetTodos) = "resetTodos()"
-    ></app-todo-footer>
+    <!-- 【新增】顯示讀取或儲存狀態 -->
+    @if (loading()) {
+      <p role="status">資料載入中...</p>
+    }
 
-    <app-todo-list
-      [todoList] = "filterTodoList()"
-      [allCompleted] = "allCompleted()"
-      (changeAllCheckbox) = "changeAllCheckbox()"
-      (toggleTodo) = "changeCheckbox($event)"
-      (deleteTodo) = "delete($event)"
-      (updateTodo)="update($event.id,$event.value)"
-      (cancelUpdateTodo)="cancelUpdate($event)"
-      (editTodo)="edit($event)"></app-todo-list>
+    @if (saving()) {
+      <p role="status">資料處理中...</p>
+    }
+
+    <!-- 【新增】顯示 API 錯誤 -->
+    @if (errorMessage()) {
+      <p role="alert">{{ errorMessage() }}</p>
+    }
+
+    <!-- 【修改】API 載入時暫時隱藏操作區 -->
+    @if (!loading()) {
+
+
+    <!-- 【修改】傳入 API 儲存狀態及成功新增次數 -->
+    <app-todo-input
+      [saving]="saving()"
+      [createdCount]="createdCount()"
+      (addTodo)="add($event)"
+    ></app-todo-input>
+
+
+      <!-- 保留任務統計及篩選 -->
+      <app-todo-footer
+        [activeCount]="activeCount()"
+        [completedCount]="completedCount()"
+        [nowStatus]="nowStatus()"
+        [busy]="loading() || saving()"
+        (statusChange)="changeStatus($event)"
+        (deleteCompleted)="deleteCompleted()"
+        (resetTodos)="resetTodos()"
+      ></app-todo-footer>
+
+      <!-- 保留任務列表及所有操作事件 -->
+      <app-todo-list
+        [todoList]="filterTodoList()"
+        [allCompleted]="allCompleted()"
+        [busy]="loading() || saving()"
+        (changeAllCheckbox)="changeAllCheckbox()"
+        (toggleTodo)="changeCheckbox($event)"
+        (deleteTodo)="delete($event)"
+        (updateTodo)="update($event.id, $event.value)"
+        (cancelUpdateTodo)="cancelUpdate($event)"
+        (editTodo)="edit($event)"
+      ></app-todo-list>
+
+    }
 
   </section>
 

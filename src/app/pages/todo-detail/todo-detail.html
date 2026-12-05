@@ -1,8 +1,19 @@
-@if(todo !== undefined) {
-  <h2>{{ todo.id }}</h2>
-  <p>{{ todo.thing }}</p>
-  <p>{{ todo.completed ? '已完成' : '未完成' }}</p>
-}@else {
+
+<!-- 【新增】API 讀取中的狀態 -->
+@if (loading()) {
+  <p>任務資料載入中...</p>
+} @else if (errorMessage()) {
+  <!-- 【新增】API 失敗時不要誤判為找不到任務 -->
+  <p role="alert">{{ errorMessage() }}</p>
+} @else if (todo(); as currentTodo) {
+  <!-- 【修改】從 computed Signal 取得任務 -->
+  <h2>{{ currentTodo.id }}</h2>
+  <p>{{ currentTodo.thing }}</p>
+  <p>{{ currentTodo.completed ? '已完成' : '未完成' }}</p>
+} @else {
+  <!-- 確定載入完成後，才顯示找不到任務 -->
   <p>找不到這筆任務</p>
 }
+
+<!-- 保留原本返回列表的連結 -->
 <a routerLink="/todos">返回任務列表</a>

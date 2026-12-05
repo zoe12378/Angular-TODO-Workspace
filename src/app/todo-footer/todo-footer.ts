@@ -12,6 +12,8 @@ export class TodoFooter {
   @Input({required:true}) nowStatus !: todoStatus;
   @Input({required:true}) completedCount !: number;
   @Input({required:true}) activeCount !: number;
+  @Input() busy = false; // 【新增】接收 API 是否正在處理
+  
   @Output() statusChange = new EventEmitter<todoStatus>();
   @Output() deleteCompleted = new EventEmitter<void>();
   @Output() resetTodos = new EventEmitter<void>();
