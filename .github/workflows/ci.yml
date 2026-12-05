@@ -1,0 +1,46 @@
+
+# 【新增】GitHub Actions 工作流程名稱
+name: Angular CI
+
+# 【新增】指定觸發條件
+on:
+  # 推送到 main 或 API 開發分支時執行
+  push:
+    branches:
+      - main
+      - feature/api-integration
+
+  # 建立或更新指向 main 的 Pull Request 時執行
+  pull_request:
+    branches:
+      - main
+
+# 【新增】定義自動化工作
+jobs:
+  test-and-build:
+    name: Test and Build
+    runs-on: ubuntu-latest
+
+    steps:
+      # 下載 Repository 程式碼
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      # 安裝 Node.js
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+
+      # 使用鎖定版本安裝依賴
+      - name: Install dependencies
+        run: npm ci
+
+      # 執行 Angular 單元測試
+      - name: Run unit tests
+        run: npm test -- --watch=false
+
+      # 執行 Production Build
+      - name: Build application
+        run: npm run build
