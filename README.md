@@ -9,7 +9,8 @@
 
 ### Todo 管理頁面
 
-> 待補上桌面版與手機版截圖。
+![Uploading angular-todo.png…]()
+
 
 ### 專案特色
 
