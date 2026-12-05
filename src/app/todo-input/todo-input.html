@@ -1,35 +1,35 @@
 
-<!-- 新增任務區域 -->
+<!-- 任務輸入區域 -->
 <section class="todo-input">
 
-  <!-- 輸入欄位標題 -->
+  <!-- 任務名稱標籤 -->
   <label class="input-label" for="todoInput">
     ADD A NEW TASK
   </label>
 
-  <!-- 輸入框和按鈕 -->
+  <!-- 輸入框與新增按鈕 -->
   <div class="input-row">
 
-    <!-- 任務名稱 -->
+    <!-- 任務名稱輸入框 -->
     <input
       id="todoInput"
       class="task-input"
       type="text"
       placeholder="今天想完成什麼？"
       [formControl]="taskName"
-      [disabled]="saving"
       (keyup.enter)="onAdd()"
-    >
+    > <!-- 【修改】移除 [disabled]="saving"，改由 FormControl 管理 -->
 
-    <!-- 新增按鈕 -->
+    <!-- 新增任務按鈕 -->
     <button
       class="add-btn"
       type="button"
       [disabled]="saving"
       (click)="onAdd()"
     >
-      <!-- 【修改】依照 API 狀態顯示文字 -->
+      <!-- 儲存中顯示不同的按鈕文字 -->
       <span>{{ saving ? '新增中...' : '新增任務' }}</span>
+      <!-- 加號圖示 -->
       <span aria-hidden="true">＋</span>
     </button>
 

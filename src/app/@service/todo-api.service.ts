@@ -1,52 +1,43 @@
 
-import { Injectable, inject } from '@angular/core'; // 匯入依賴注入工具
-import { HttpClient } from '@angular/common/http'; // 【新增】匯入 HTTP 客戶端
-import { Observable } from 'rxjs'; // 【新增】匯入 Observable 型別
+import { Injectable, inject } from '@angular/core'; // 匯入 Angular 依賴注入工具
+import { HttpClient } from '@angular/common/http'; // 匯入 HTTP 客戶端
+import { Observable } from 'rxjs'; // 匯入 RxJS Observable 型別
+import { environment } from '../../environments/environment'; // 【新增】匯入 API 環境設定
 
-// 【新增】匯入 API 資料模型
-import {
-  ApiTodo,
-  CreateTodoRequest,
-  UpdateTodoRequest
-} from '../@models/todo-api.model';
+import { // 匯入 API 資料模型
+  ApiTodo, // 定義 API 回傳的 Todo 資料
+  CreateTodoRequest, // 定義新增任務請求
+  UpdateTodoRequest // 定義更新任務請求
+} from '../@models/todo-api.model'; // 指定模型路徑
 
-// 【新增】將 API Service 註冊到根層級
-@Injectable({
-  providedIn: 'root'
-})
-export class TodoApiService {
+@Injectable({ // 宣告 Angular Service
+  providedIn: 'root' // 在整個應用程式共用
+}) // 結束裝飾器
+export class TodoApiService { // 定義 TodoApiService 類別
 
-  // 【新增】注入 HttpClient
-  private readonly http = inject(HttpClient);
+  private readonly http = inject(HttpClient); // 注入 HTTP 客戶端
 
-  // 【新增】集中管理 API 網址
-  private readonly apiUrl = 'http://localhost:3000/todos';
+  private readonly apiUrl = `${environment.apiBaseUrl}/todos`; // 【修改】從環境設定取得 API 網址
 
-  // 【新增】GET：讀取全部任務
-  getTodos(): Observable<ApiTodo[]> {
-    return this.http.get<ApiTodo[]>(this.apiUrl);
-  }
+  getTodos(): Observable<ApiTodo[]> { // GET：取得全部任務
+    return this.http.get<ApiTodo[]>(this.apiUrl); // 發送 GET HTTP 請求
+  } // 結束 getTodos
 
-  // 【新增】POST：新增任務
-  createTodo(data: CreateTodoRequest): Observable<ApiTodo> {
-    return this.http.post<ApiTodo>(this.apiUrl, data);
-  }
+  createTodo(data: CreateTodoRequest): Observable<ApiTodo> { // POST：新增任務
+    return this.http.post<ApiTodo>(this.apiUrl, data); // 發送 POST HTTP 請求
+  } // 結束 createTodo
 
-  // 【新增】PATCH：部分更新任務
-  updateTodo(
-    id: string,
-    data: UpdateTodoRequest
-  ): Observable<ApiTodo> {
-    return this.http.patch<ApiTodo>(
-      `${this.apiUrl}/${encodeURIComponent(id)}`,
-      data
-    );
-  }
+  updateTodo(id: string, data: UpdateTodoRequest): Observable<ApiTodo> { // PATCH：更新任務
+    return this.http.patch<ApiTodo>( // 發送 PATCH HTTP 請求
+      `${this.apiUrl}/${encodeURIComponent(id)}`, // 指定要更新的任務 ID
+      data // 傳送修改資料
+    ); // 結束 HTTP 呼叫
+  } // 結束 updateTodo
 
-  // 【新增】DELETE：刪除指定任務
-  deleteTodo(id: string): Observable<void> {
-    return this.http.delete<void>(
-      `${this.apiUrl}/${encodeURIComponent(id)}`
-    );
-  }
-}
+  deleteTodo(id: string): Observable<void> { // DELETE：刪除任務
+    return this.http.delete<void>( // 發送 DELETE HTTP 請求
+      `${this.apiUrl}/${encodeURIComponent(id)}` // 指定要刪除的任務 ID
+    ); // 結束 HTTP 呼叫
+  } // 結束 deleteTodo
+
+} // 結束 TodoApiService
