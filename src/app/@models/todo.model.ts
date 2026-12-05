@@ -1,5 +1,5 @@
 export interface TODO{
-  id: number;
+  id: string;
   thing: string;
   completed: boolean;
   editing: boolean;

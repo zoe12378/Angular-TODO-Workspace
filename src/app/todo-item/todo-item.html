@@ -13,6 +13,7 @@
         class="edit-input"
         type="text"
         [value]="todo.thing"
+        [disabled]="busy"
         (keyup.enter)="onUpdate(todo.id, editInput.value)"
       >
 
@@ -20,6 +21,7 @@
       <button
         class="save-btn"
         type="button"
+        [disabled]="busy"
         (click)="onUpdate(todo.id, editInput.value)"
       >
         儲存
@@ -29,6 +31,7 @@
       <button
         class="cancel-btn"
         type="button"
+        [disabled]="busy"
         (click)="onCancelUpdate()"
       >
         取消
@@ -46,6 +49,7 @@
         class="todo-checkbox"
         type="checkbox"
         [checked]="todo.completed"
+        [disabled]="busy"
         (change)="onToggle()"
       >
 
@@ -72,6 +76,7 @@
       <button
         class="edit-btn"
         type="button"
+        [disabled]="busy"
         (click)="onEdit()">
         編輯
       </button>
@@ -80,6 +85,7 @@
       <button
         class="delete-btn"
         type="button"
+        [disabled]="busy"
         (click)="onDelete()">
         刪除
       </button>

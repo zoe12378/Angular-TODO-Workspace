@@ -11,6 +11,7 @@
       <input
         type="checkbox"
         [checked]="allCompleted"
+        [disabled]="busy"
         (change)="onChangeAllCheckbox()"
       >
 
@@ -33,6 +34,7 @@
         <!-- 保留原本的 TodoItem 與事件綁定 -->
         <app-todo-item
           [todo]="item"
+          [busy]="busy"
           (toggleTodo)="onToggle($event)"
           (deleteTodo)="onDelete($event)"
           (updateTodo)="onUpdate($event.id, $event.value)"

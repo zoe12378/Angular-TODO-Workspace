@@ -52,16 +52,25 @@
             </button>
 
         </div>
-        <button (click) = "onResetTodos()">重設所有任務</button>
+        <!-- 【修改】重設所有任務 -->
+        <button
+        type="button"
+        [disabled]="busy"
+        (click)="onResetTodos()"
+        >
+        重設所有任務
+        </button>
 
-        <!-- 有已完成任務時，才顯示刪除按鈕 -->
+        <!-- 【修改】有已完成任務才顯示刪除按鈕 -->
         @if (completedCount !== 0) {
-            <button
-                class="clear-btn"
-                (click)="onDeleteCompleted()"
-            >
-                刪除已完成
-            </button>
+        <button
+            type="button"
+            class="clear-btn"
+            [disabled]="busy"
+            (click)="onDeleteCompleted()"
+        >
+            刪除已完成
+        </button>
         }
 
     </div>

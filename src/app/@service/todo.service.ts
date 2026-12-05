@@ -1,185 +1,255 @@
-import { Injectable, signal, computed } from '@angular/core'; // 匯入 Injectable 裝飾器與 Signal 函式
-import { TODO } from '../@models/todo.model';
 
-@Injectable({ // 宣告這個類別可由 Angular 的依賴注入系統管理
-  providedIn: 'root' // 在應用程式根層級提供 Service
-})
-export class TodoService { // 建立 TodoService 類別
-  constructor(){
-    this.loadTodos();
-    this.loadNextId();
-  }
-  private _todoList = signal<TODO[]>([]); // 建立儲存 Todo 任務的 Signal
-  readonly todoList = this._todoList.asReadonly();
-  private nextId = 1;
+import { Injectable, computed, inject, signal } from '@angular/core'; // 匯入 Angular Service 與 Signals
+import { finalize, forkJoin } from 'rxjs'; // 【新增】匯入非同步請求處理工具
+import { TODO } from '../@models/todo.model'; // 匯入前端 Todo 型別
+import { ApiTodo } from '../@models/todo-api.model'; // 【新增】匯入 API 型別
+import { TodoApiService } from './todo-api.service'; // 【新增】匯入 API Service
 
-  allCompleted = computed(() => 
-    this._todoList().length > 0 &&
-    this._todoList().every(item => item.completed)
-  );
+@Injectable({ // 宣告 Angular Service
+  providedIn: 'root' // 讓整個應用程式共用同一個實例
+}) // 結束裝飾器
+export class TodoService { // 定義 TodoService
 
-  saveTodos(){
-    localStorage.setItem('todos',JSON.stringify(this._todoList()));
-  }
+  private readonly api = inject(TodoApiService); // 【新增】取得 HTTP API Service
 
-  loadTodos(){
-    try{
-      const todo = localStorage.getItem('todos'); // 取得todo陣列
-      if(todo !== null){ //是否為空
-        const todolist = JSON.parse(todo); //json字串轉成js資料
-        if(Array.isArray(todolist)){ //是否是陣列
-          const isValid = todolist.every(todo =>
-            todo !== null //存在
-            && typeof todo === "object" //是物件
-            && Number.isSafeInteger(todo.id)  //id是整數
-            && todo.id > 0 //id是正的
-            && typeof todo.thing === "string"  //thing是字串
-            && todo.thing.trim() !== '' //thing不為空白
-            && typeof todo.completed === "boolean"  //完成是boolean
-            && typeof todo.editing === "boolean"); //編輯是boolean
-          const ids = todolist.map(todo => todo.id);
-          const isUnique = ids.length === new Set(ids).size;
-          if(isValid && isUnique){
-            const restoredTodos = todolist.map(todo => 
-              ({...todo, thing: todo.thing.trim(), editing: false})
-            );
-            this._todoList.set(restoredTodos);
-          }else{
-            console.log("儲存值不符合規定");
-            this._todoList.set([]);
-          }
-        }else{
-          console.log("儲存值必須是陣列");
-          this._todoList.set([]);
-        }
-      }
-    }catch(error){
-      console.error('資料錯誤',error);
-      this._todoList.set([]);
-    }
-  }
+  private readonly _todoList = signal<TODO[]>([]); // 儲存前端任務清單
+  readonly todoList = this._todoList.asReadonly(); // 對外提供唯讀任務清單
 
-  saveNextId(){
-    localStorage.setItem('nextId',String(this.nextId));
-  }
+  readonly loading = signal(false); // 【新增】記錄是否正在讀取資料
+  readonly saving = signal(false); // 【新增】記錄是否正在寫入資料
 
-  loadNextId(){
-    const nextid = localStorage.getItem('nextId'); //取得nextId
-    const ids = this._todoList().map(todo => todo.id); //取出陣列的id們
-    let maxId = Math.max(...ids); //抓最大id
-    if(maxId === -Infinity){ //若id陣列為空，抓到的最大id是-Infinity
-      maxId = 0;
-    }
-    if(nextid !== null){ //是否存在
-      const nextID = Number(nextid); //json字串轉成數字
-      if(Number.isInteger(nextID) //是否為整數
-        && (nextID > maxId //是否大於最大值
-        && nextID > 0)){ //是否大於0
-        this.nextId = nextID;
-      }else{
-        console.log('nextId必須為整數，且大於maxId');
-        this.nextId = maxId + 1;
-      }      
-    }else{
-      console.log('nextId不可為空');
-      this.nextId = maxId + 1;
-    }
-  }
+  readonly createdCount = signal(0); // 【新增】記錄成功新增任務的次數，供輸入元件判斷何時清空
 
-  resetTodos(){
-    this._todoList.set([]);
-    this.nextId = 1;
-    this.saveTodos();
-    this.saveNextId();
-  }
-  delete(id: number){
-    this._todoList.update(todos => 
-      todos.filter(todo => todo.id !== id)
-    );
-    this.saveTodos();
-  }
+  readonly errorMessage = signal(''); // 【新增】儲存錯誤訊息
 
-  add(value: string){
-    value = value.trim();
-    if(value !== ""){
-      this._todoList.update(current => [...current, {
-        id: this.nextId,
-        thing: value,
-        completed: false,
-        editing: false,
-      }]);
-      this.nextId++;
-      this.saveTodos();
-      this.saveNextId();
-    }else{
-      console.log("任務不可為空");
-      return;
-    }
-  }
+  readonly allCompleted = computed(() => // 計算是否全部完成
+    this._todoList().length > 0 && // 至少存在一筆任務
+    this._todoList().every(todo => todo.completed) // 每筆任務都已完成
+  ); // 結束 computed
 
-  changeCheckbox(id: number){
-    this._todoList.update(value =>
-      value.map(item => 
-      item.id === id 
-      ? {... item, completed: !item.completed} 
-      : item
-    ));
-    this.saveTodos();
-  }
+  constructor() { // Service 建立時執行
+    this.loadTodos(); // 【修改】改為從 REST API 載入資料
+  } // 結束建構子
 
-  update(id: number, newValue: string) {
-    newValue = newValue.trim();
-    if(newValue !== ""){
-      this._todoList.update(list =>
-        list.map(item => 
-          item.id === id
-          ? {...item, thing : newValue, editing : false}
-          : item
-        )
-      );
-      this.saveTodos();
-    }else{
-      console.log("任務不可為空")
-      return;
-    }
-  }
+  private toTodo(data: ApiTodo): TODO { // 【新增】將 API 資料轉換為前端模型
+    return { // 回傳前端 Todo 物件
+      id: data.id, // 保留 API 提供的字串 ID
+      thing: data.thing, // 保留任務名稱
+      completed: data.completed, // 保留完成狀態
+      editing: false // 編輯狀態只在前端管理
+    }; // 結束回傳
+  } // 結束轉換方法
 
-  deleteCompleted(){
-    this._todoList.update(item =>
-      item.filter(item => !item.completed)
-    );
-    this.saveTodos();
-  }
+  loadTodos(): void { // 【修改】從 API 取得全部任務
+    if (this.loading() || this.saving()) return; // 避免同時發出衝突請求
 
-  edit(id: number){
-    this._todoList.update(list =>
-      list.map(item =>
-        item.id === id
-        ? {...item, editing: true}
-        : item
-      )
-    );
-  }
+    this.loading.set(true); // 啟用讀取狀態
+    this.errorMessage.set(''); // 清除之前的錯誤
 
-  cancelUpdate(id: number){
-    this._todoList.update(list =>
-      list.map(item =>
-        item.id === id
-        ? {...item, editing: false}
-        : item
-      )
-    );
-  }
+    this.api.getTodos().pipe( // 發送 GET /todos
+      finalize(() => this.loading.set(false)) // 結束時關閉讀取狀態
+    ).subscribe({ // 訂閱 API 回應
+      next: data => { // 取得資料後執行
+        this._todoList.set(data.map(todo => this.toTodo(todo))); // 轉換並更新 Signals
+      }, // 結束成功處理
+      error: () => { // 處理讀取失敗
+        this.errorMessage.set('讀取任務失敗，請確認 API 伺服器。'); // 顯示錯誤
+      } // 結束錯誤處理
+    }); // 結束訂閱
+  } // 結束 loadTodos
+
+  add(value: string): void { // 【修改】新增任務
+    const thing = value.trim(); // 移除前後空白
+    if (thing.length < 3 || thing.length > 20) { // 驗證任務長度
+      this.errorMessage.set('任務名稱必須為 3～20 個字元。'); // 顯示驗證訊息
+      return; // 停止新增
+    } // 結束驗證
+    if (this.loading() || this.saving()) return; // 避免操作衝突
+
+    this.saving.set(true); // 啟用儲存狀態
+    this.errorMessage.set(''); // 清除錯誤
+
+    this.api.createTodo({ thing, completed: false }).pipe( // 發送 POST /todos
+      finalize(() => this.saving.set(false)) // 請求結束後恢復操作
+    ).subscribe({ // 訂閱 API 回應
+      next: created => { // API 成功新增任務後執行
+        this._todoList.update(list => [...list, this.toTodo(created)]); // 保留：更新任務 Signal
+        this.createdCount.update(count => count + 1); // 【新增】通知輸入元件本次新增成功
+      }, // 結束成功處理
+      error: () => { // 新增失敗
+        this.errorMessage.set('新增失敗，請稍後再試。'); // 顯示錯誤
+      } // 結束錯誤處理
+    }); // 結束訂閱
+  } // 結束 add
+
+  update(id: string, newValue: string): void { // 【修改】編輯任務名稱
+    const thing = newValue.trim(); // 清除前後空白
+    if (thing.length < 3 || thing.length > 20) { // 驗證輸入
+      this.errorMessage.set('任務名稱必須為 3～20 個字元。'); // 顯示驗證訊息
+      return; // 停止修改
+    } // 結束驗證
+    if (this.loading() || this.saving()) return; // 避免操作衝突
+
+    this.saving.set(true); // 開始儲存
+    this.errorMessage.set(''); // 清除錯誤
+
+    this.api.updateTodo(id, { thing }).pipe( // 發送 PATCH /todos/:id
+      finalize(() => this.saving.set(false)) // 請求結束後恢復操作
+    ).subscribe({ // 訂閱 API 回應
+      next: updated => { // 修改成功
+        this._todoList.update(list => // 更新 Signal
+          list.map(todo => // 遍歷任務
+            todo.id === id ? this.toTodo(updated) : todo // 只替換指定任務
+          ) // 結束 map
+        ); // 結束 Signal 更新
+      }, // 結束成功處理
+      error: () => { // 修改失敗
+        this.errorMessage.set('修改任務失敗。'); // 顯示錯誤
+      } // 結束錯誤處理
+    }); // 結束訂閱
+  } // 結束 update
+
+  changeCheckbox(id: string): void { // 【修改】切換完成狀態
+    if (this.loading() || this.saving()) return; // 避免操作衝突
+
+    const target = this._todoList().find(todo => todo.id === id); // 找出指定任務
+    if (!target) return; // 找不到任務就停止
+
+    this.saving.set(true); // 開始儲存
+    this.errorMessage.set(''); // 清除錯誤
+
+    this.api.updateTodo(id, { completed: !target.completed }).pipe( // 發送 PATCH
+      finalize(() => this.saving.set(false)) // 請求結束後恢復操作
+    ).subscribe({ // 訂閱 API 回應
+      next: updated => { // API 修改成功
+        this._todoList.update(list => // 更新 Signal
+          list.map(todo => // 遍歷任務
+            todo.id === id ? { ...todo, completed: updated.completed } : todo // 更新完成狀態
+          ) // 結束 map
+        ); // 結束 Signal 更新
+      }, // 結束成功處理
+      error: () => { // API 更新失敗
+        this.errorMessage.set('更新完成狀態失敗。'); // 顯示錯誤
+      } // 結束錯誤處理
+    }); // 結束訂閱
+  } // 結束 changeCheckbox
+
+  delete(id: string): void { // 【修改】刪除指定任務
+    if (this.loading() || this.saving()) return; // 避免操作衝突
+
+    this.saving.set(true); // 開始刪除
+    this.errorMessage.set(''); // 清除錯誤
+
+    this.api.deleteTodo(id).pipe( // 發送 DELETE /todos/:id
+      finalize(() => this.saving.set(false)) // 請求結束後恢復操作
+    ).subscribe({ // 訂閱 API 回應
+      next: () => { // 後端刪除成功
+        this._todoList.update(list => list.filter(todo => todo.id !== id)); // 移除前端資料
+      }, // 結束成功處理
+      error: () => { // 後端刪除失敗
+        this.errorMessage.set('刪除任務失敗。'); // 顯示錯誤
+      } // 結束錯誤處理
+    }); // 結束訂閱
+  } // 結束 delete
+
+  edit(id: string): void { // 切換為編輯模式
+    if (this.loading() || this.saving()) return; // 操作中不開啟編輯
+
+    this._todoList.update(list => // 更新前端 Signal
+      list.map(todo => // 遍歷任務
+        todo.id === id ? { ...todo, editing: true } : todo // 開啟指定任務編輯模式
+      ) // 結束 map
+    ); // 結束更新
+  } // 結束 edit
+
+  cancelUpdate(id: string): void { // 取消編輯模式
+    this._todoList.update(list => // 更新前端資料
+      list.map(todo => // 遍歷任務
+        todo.id === id ? { ...todo, editing: false } : todo // 關閉指定任務編輯模式
+      ) // 結束 map
+    ); // 結束更新
+  } // 結束 cancelUpdate
+
+ 
+  private updateMany(ids: string[], completed: boolean): void { // 【修改】批次更新完成狀態
+    if (this.loading() || this.saving() || ids.length === 0) return; // 避免空操作與重複操作
+
+    this.saving.set(true); // 標記正在儲存資料
+    this.errorMessage.set(''); // 清除前一次錯誤
+
+    let shouldReload = false; // 【新增】記錄是否需要重新取得資料
+
+    forkJoin( // 同時執行所有 PATCH 請求
+      ids.map(id => this.api.updateTodo(id, { completed })) // 對每個 ID 發送 PATCH
+    ).pipe( // 串接 RxJS 操作
+      finalize(() => { // 【修改】所有請求結束或發生錯誤時執行
+        this.saving.set(false); // 恢復操作狀態
+        if (shouldReload) this.loadTodos(); // 【新增】部分失敗時重新同步伺服器資料
+      }) // 結束 finalize
+    ).subscribe({ // 訂閱批次操作結果
+      next: updatedList => { // 所有請求成功時
+        const updatedIds = new Set(updatedList.map(todo => todo.id)); // 建立成功更新的 ID 集合
+        this._todoList.update(list => // 更新 Signal
+          list.map(todo => // 遍歷目前所有任務
+            updatedIds.has(todo.id) // 如果這筆任務被更新
+              ? { ...todo, completed } // 更新完成狀態
+              : todo // 否則保留原狀
+          ) // 結束 map
+        ); // 結束 Signal 更新
+      }, // 結束成功處理
+      error: () => { // 任一 PATCH 失敗時
+        shouldReload = true; // 【新增】要求重新取得後端最新資料
+        this.errorMessage.set('批次更新部分失敗，正在重新同步資料。'); // 顯示錯誤
+      } // 結束錯誤處理
+    }); // 結束訂閱
+  } // 結束 updateMany
 
 
-  changeAllCheckbox(){
-    const status = !this.allCompleted();
-    this._todoList.update(list =>
-      list.map(item => 
-        ({... item, completed: status})
-      )
-    );
-    this.saveTodos();
-  }
+  changeAllCheckbox(): void { // 【修改】全選或取消全選
+    const completed = !this.allCompleted(); // 計算目標完成狀態
+    const ids = this._todoList().filter(todo => todo.completed !== completed).map(todo => todo.id); // 只取得需要改變的任務
+    this.updateMany(ids, completed); // 發送批次 PATCH 請求
+  } // 結束 changeAllCheckbox
 
-}
+  
+  private deleteMany(ids: string[]): void { // 【修改】批次刪除任務
+    if (this.loading() || this.saving() || ids.length === 0) return; // 避免空操作或重複操作
+
+    this.saving.set(true); // 開啟儲存狀態
+    this.errorMessage.set(''); // 清除舊錯誤
+
+    let shouldReload = false; // 【新增】記錄是否需要重新取得資料
+
+    forkJoin( // 同時執行多筆刪除
+      ids.map(id => this.api.deleteTodo(id)) // 對每個 ID 發送 DELETE
+    ).pipe( // 串接 RxJS
+      finalize(() => { // 【修改】批次請求結束後執行
+        this.saving.set(false); // 關閉儲存狀態
+        if (shouldReload) this.loadTodos(); // 【新增】發生部分失敗時重新取得資料
+      }) // 結束 finalize
+    ).subscribe({ // 訂閱批次結果
+      next: () => { // 全部刪除成功
+        const deletedIds = new Set(ids); // 建立被刪除的 ID 集合
+        this._todoList.update(list => // 更新目前任務清單
+          list.filter(todo => !deletedIds.has(todo.id)) // 移除已刪除任務
+        ); // 結束更新
+      }, // 結束成功處理
+      error: () => { // 任一 DELETE 失敗
+        shouldReload = true; // 【新增】要求重新同步
+        this.errorMessage.set('批次刪除部分失敗，正在重新同步資料。'); // 顯示錯誤
+      } // 結束錯誤處理
+    }); // 結束訂閱
+  } // 結束 deleteMany
+
+
+  deleteCompleted(): void { // 【修改】刪除全部已完成任務
+    const ids = this._todoList().filter(todo => todo.completed).map(todo => todo.id); // 收集已完成的任務 ID
+    this.deleteMany(ids); // 執行批次 DELETE
+  } // 結束 deleteCompleted
+
+  resetTodos(): void { // 【修改】重設全部任務
+    const ids = this._todoList().map(todo => todo.id); // 取得所有任務 ID
+    this.deleteMany(ids); // 執行批次刪除
+  } // 結束 resetTodos
+
+} // 結束 TodoService
