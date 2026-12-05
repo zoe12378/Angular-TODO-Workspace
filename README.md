@@ -9,7 +9,7 @@
 
 ### Todo 管理頁面
 
-![Uploading angular-todo.png…]()
+![Todo App 電腦版](./public/angular-todo.png)
 
 
 ### 專案特色
