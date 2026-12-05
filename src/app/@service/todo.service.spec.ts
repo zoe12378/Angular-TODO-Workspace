@@ -154,4 +154,42 @@ describe('TodoService API Tests', () => { // 【新增】定義 TodoService 測�
     expect(service.saving()).toBe(false); // 儲存狀態應結束
   }); // 結束測試
 
+
+    it('批次更新部分失敗後，重新同步仍應保留錯誤訊息', () => { // 【新增】驗證 Code Review 修正結果
+
+    service.changeAllCheckbox(); // 【新增】觸發兩筆任務的批次 PATCH
+
+    const requests = httpMock.match( // 【新增】取得所有批次更新請求
+        req => req.method === 'PATCH' && req.url.startsWith(apiUrl + '/') // 【新增】篩選 PATCH 任務請求
+    ); // 【新增】結束請求查詢
+
+    expect(requests.length).toBe(2); // 【新增】確認發出兩筆更新請求
+
+    requests[0].flush({ // 【新增】模擬第一筆更新成功
+        id: '1', // 【新增】第一筆任務 ID
+        thing: '完成任務一', // 【新增】第一筆任務名稱
+        completed: true // 【新增】第一筆任務更新成功
+    }); // 【新增】結束第一筆回應
+
+    requests[1].flush( // 【新增】模擬第二筆更新失敗
+        { message: 'Server Error' }, // 【新增】模擬伺服器錯誤內容
+        { status: 500, statusText: 'Internal Server Error' } // 【新增】設定 HTTP 500
+    ); // 【新增】結束第二筆回應
+
+    const reloadRequest = httpMock.expectOne(apiUrl); // 【新增】確認系統自動重新 GET
+
+    reloadRequest.flush([ // 【新增】模擬重新取得伺服器資料
+        { id: '1', thing: '完成任務一', completed: true }, // 【新增】第一筆已更新
+        { id: '2', thing: '完成任務二', completed: false } // 【新增】第二筆維持原狀
+    ]); // 【新增】結束重新讀取
+
+    expect(service.todoList()[0].completed).toBe(true); // 【新增】確認第一筆資料已同步
+    expect(service.todoList()[1].completed).toBe(false); // 【新增】確認第二筆資料正確
+    expect(service.errorMessage()).toContain('批次更新部分失敗'); // 【新增】關鍵驗證：錯誤訊息沒有被清除
+    expect(service.loading()).toBe(false); // 【新增】確認讀取狀態結束
+    expect(service.saving()).toBe(false); // 【新增】確認儲存狀態結束
+
+    }); // 【新增】結束回歸測試
+
 }); // 結束測試群組
+

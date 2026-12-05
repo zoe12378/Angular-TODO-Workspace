@@ -40,11 +40,13 @@ export class TodoService { // 定義 TodoService
     }; // 結束回傳
   } // 結束轉換方法
 
-  loadTodos(): void { // 【修改】從 API 取得全部任務
+  loadTodos(preserveError = false): void { // 【修改】允許重新同步資料時保留錯誤提示
     if (this.loading() || this.saving()) return; // 避免同時發出衝突請求
 
     this.loading.set(true); // 啟用讀取狀態
-    this.errorMessage.set(''); // 清除之前的錯誤
+    if (!preserveError) { // 【修改】一般讀取才清除舊錯誤
+      this.errorMessage.set(''); // 清除前一次錯誤
+    } // 結束判斷
 
     this.api.getTodos().pipe( // 發送 GET /todos
       finalize(() => this.loading.set(false)) // 結束時關閉讀取狀態
@@ -184,7 +186,7 @@ export class TodoService { // 定義 TodoService
     ).pipe( // 串接 RxJS 操作
       finalize(() => { // 【修改】所有請求結束或發生錯誤時執行
         this.saving.set(false); // 恢復操作狀態
-        if (shouldReload) this.loadTodos(); // 【新增】部分失敗時重新同步伺服器資料
+        if (shouldReload) this.loadTodos(true); // 【修改】重新同步資料時保留批次操作失敗提示
       }) // 結束 finalize
     ).subscribe({ // 訂閱批次操作結果
       next: updatedList => { // 所有請求成功時
@@ -225,7 +227,7 @@ export class TodoService { // 定義 TodoService
     ).pipe( // 串接 RxJS
       finalize(() => { // 【修改】批次請求結束後執行
         this.saving.set(false); // 關閉儲存狀態
-        if (shouldReload) this.loadTodos(); // 【新增】發生部分失敗時重新取得資料
+        if (shouldReload) this.loadTodos(true); // 【修改】重新同步資料時保留批次操作失敗提示
       }) // 結束 finalize
     ).subscribe({ // 訂閱批次結果
       next: () => { // 全部刪除成功
