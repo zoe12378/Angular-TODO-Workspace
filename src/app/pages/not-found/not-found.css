@@ -1,0 +1,101 @@
+
+/* 【新增】404 最外層 */
+.not-found-page {
+  display: flex; /* 啟用彈性排版 */
+  align-items: center; /* 垂直置中 */
+  justify-content: center; /* 水平置中 */
+  min-height: calc(100vh - 72px); /* 扣除桌面版導覽高度 */
+  padding: 60px 24px; /* 設定頁面留白 */
+}
+
+/* 【新增】404 內容區 */
+.not-found-content {
+  width: 100%; /* 使用可用寬度 */
+  max-width: 620px; /* 控制文字閱讀寬度 */
+  text-align: center; /* 內容置中 */
+}
+
+/* 【新增】404 英文識別 */
+.not-found-eyebrow {
+  margin: 0 0 24px; /* 與編號保持距離 */
+  color: #172896; /* 品牌深藍 */
+  font-size: 12px; /* 小型標籤 */
+  font-weight: 600; /* 適度加粗 */
+  letter-spacing: 3px; /* 英文間距 */
+}
+
+/* 【新增】404 大標題 */
+.not-found-content h1 {
+  margin: 0; /* 移除預設外距 */
+  color: #191919; /* 黑灰文字 */
+  font-size: clamp(100px, 17vw, 180px); /* 響應式大字 */
+  font-weight: 800; /* 使用粗體 */
+  letter-spacing: -7px; /* 調整數字間距 */
+  line-height: 1; /* 控制標題高度 */
+}
+
+/* 【新增】404 深藍句點 */
+.not-found-content h1 span {
+  color: #172896; /* 延續品牌元素 */
+}
+
+/* 【新增】404 次標題 */
+.not-found-content h2 {
+  margin: 32px 0 14px; /* 設定上下距離 */
+  color: #191919; /* 深灰文字 */
+  font-size: clamp(20px, 4vw, 28px); /* 響應式字體 */
+  font-weight: 600; /* 適度加粗 */
+  line-height: 1.5; /* 提升中文閱讀性 */
+}
+
+/* 【新增】錯誤說明 */
+.not-found-description {
+  max-width: 440px; /* 限制文字長度 */
+  margin: 0 auto; /* 水平置中 */
+  color: #777773; /* 灰色文字 */
+  font-size: 14px; /* 內文字級 */
+  line-height: 1.9; /* 提升可讀性 */
+}
+
+/* 【新增】返回首頁 */
+.home-link {
+  display: inline-flex; /* 文字與箭頭水平排列 */
+  align-items: center; /* 垂直置中 */
+  justify-content: space-between; /* 文字與箭頭分開 */
+  gap: 40px; /* 保留箭頭間距 */
+  margin-top: 36px; /* 與說明文字分隔 */
+  padding: 14px 22px; /* 設定按鈕內距 */
+  border: 1px solid #172896; /* 深藍色框線 */
+  background-color: #172896; /* 深藍背景 */
+  color: #FFFFFF; /* 白色文字 */
+  font-size: 14px; /* 按鈕字級 */
+  text-decoration: none; /* 移除底線 */
+  transition: background-color .2s ease; /* 平滑互動 */
+}
+
+/* 【新增】返回按鈕 Hover */
+.home-link:hover {
+  background-color: #101F70; /* 深藍加深 */
+}
+
+/* 【新增】鍵盤焦點 */
+.home-link:focus-visible {
+  outline: 2px solid #172896; /* 顯示焦點 */
+  outline-offset: 4px; /* 焦點與按鈕分離 */
+}
+
+/* 【新增】手機版 */
+@media (max-width: 600px) {
+  .not-found-page {
+    min-height: calc(100vh - 64px); /* 扣除手機版導覽高度 */
+    padding: 48px 20px; /* 調整手機留白 */
+  }
+
+  .not-found-content h1 {
+    letter-spacing: -4px; /* 縮小數字間距 */
+  }
+
+  .not-found-content h2 {
+    margin-top: 26px; /* 縮小標題間距 */
+  }
+}

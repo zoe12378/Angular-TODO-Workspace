@@ -1,0 +1,173 @@
+
+/* 【新增】登入頁整體容器 */
+.login-page {
+  display: flex; /* 使用彈性排版 */
+  flex-direction: column; /* 由上往下排列 */
+  align-items: center; /* 水平置中 */
+  justify-content: center; /* 垂直置中 */
+  min-height: calc(100vh - 72px); /* 扣除頂部導覽列高度 */
+  padding: 48px 20px; /* 保留四周空間 */
+  background-color: #F5F4F0; /* 延續 Todo 暖白色背景 */
+}
+
+/* 【新增】登入卡片 */
+.login-card {
+  width: 100%; /* 小螢幕使用完整寬度 */
+  max-width: 460px; /* 限制卡片最大寬度 */
+  padding: 48px 42px; /* 設定卡片內距 */
+  border: 1px solid #DEDDD8; /* 柔和細線邊框 */
+  background-color: #FFFFFF; /* 白色卡片背景 */
+}
+
+/* 【新增】標題區 */
+.login-heading {
+  text-align: center; /* 所有標題內容置中 */
+}
+
+/* 【新增】英文品牌識別 */
+.login-eyebrow {
+  margin: 0 0 20px; /* 與主標題保持距離 */
+  color: #172896; /* 保留原本品牌深藍色 */
+  font-size: 11px; /* 小型識別文字 */
+  font-weight: 600; /* 適度加粗 */
+  letter-spacing: 3px; /* 增加英文間距 */
+}
+
+/* 【新增】登入大標題 */
+.login-heading h1 {
+  margin: 0; /* 移除預設外距 */
+  color: #191919; /* 深灰黑標題 */
+  font-size: clamp(29px, 4vw, 38px); /* 響應式字級 */
+  font-weight: 800; /* 使用粗體 */
+  line-height: 1.3; /* 控制行高 */
+  letter-spacing: -1px; /* 讓英文字更緊湊 */
+}
+
+/* 【新增】標題深藍句點 */
+.accent {
+  color: #172896; /* 使用主色 */
+}
+
+/* 【新增】標題下方說明 */
+.login-subtitle {
+  margin: 16px 0 0; /* 與標題保持距離 */
+  color: #777773; /* 柔和灰色 */
+  font-size: 14px; /* 說明文字大小 */
+  line-height: 1.8; /* 提升可讀性 */
+}
+
+/* 【新增】內容分隔線 */
+.login-divider {
+  width: 100%; /* 使用完整寬度 */
+  height: 1px; /* 細線 */
+  margin: 34px 0; /* 上下留白 */
+  background-color: #E8E8E4; /* 淡灰色 */
+}
+
+/* 【新增】登入內容區 */
+.login-content {
+  margin-bottom: 28px; /* 與下方按鈕保留距離 */
+}
+
+/* 【新增】內容標題 */
+.login-content h2 {
+  margin: 0 0 12px; /* 與內文保持距離 */
+  color: #191919; /* 深灰黑色 */
+  font-size: 19px; /* 次標題字級 */
+  font-weight: 600; /* 適度加粗 */
+}
+
+/* 【新增】內容說明 */
+.login-content p {
+  margin: 0; /* 移除預設外距 */
+  color: #777773; /* 灰色文字 */
+  font-size: 14px; /* 內文字級 */
+  line-height: 1.9; /* 舒適行高 */
+}
+
+/* 【修改】登入主要按鈕 */
+.login-button {
+  display: flex; /* 文字與箭頭水平排列 */
+  align-items: center; /* 垂直置中 */
+  justify-content: space-between; /* 文字及箭頭左右分配 */
+  width: 100%; /* 填滿卡片寬度 */
+  min-height: 54px; /* 設定按鈕高度 */
+  padding: 0 20px; /* 左右內距 */
+  border: 1px solid #172896; /* 使用深藍邊框 */
+  border-radius: 0; /* 保留方正設計風格 */
+  background-color: #172896; /* 深藍色背景 */
+  color: #FFFFFF; /* 白色文字 */
+  font-size: 15px; /* 按鈕文字尺寸 */
+  font-weight: 500; /* 中等字重 */
+  cursor: pointer; /* 滑鼠顯示手型 */
+  transition: background-color 0.2s ease; /* 背景平滑過渡 */
+}
+
+/* 【新增】登入按鈕 Hover */
+.login-button:hover {
+  background-color: #101F70; /* Hover 加深藍色 */
+  opacity: 1; /* 覆蓋全站按鈕透明度效果 */
+}
+
+/* 【新增】登入箭頭 */
+.login-arrow {
+  font-size: 20px; /* 放大箭頭 */
+  transition: transform 0.2s ease; /* 移動動畫 */
+}
+
+/* 【新增】Hover 時箭頭微移動 */
+.login-button:hover .login-arrow {
+  transform: translate(3px, -3px); /* 往右上移動 */
+}
+
+/* 【新增】展示模式提示 */
+.login-note {
+  display: flex; /* 圖示與文字水平排列 */
+  align-items: center; /* 垂直置中 */
+  justify-content: center; /* 水平置中 */
+  gap: 8px; /* 圖示與文字間距 */
+  margin: 20px 0 0; /* 與按鈕保持距離 */
+  color: #888883; /* 淡灰色 */
+  font-size: 12px; /* 輔助文字尺寸 */
+}
+
+/* 【新增】登入頁底部 */
+.login-footer {
+  margin: 28px 0 0; /* 與登入卡片保持距離 */
+  color: #999994; /* 淡灰色文字 */
+  font-size: 11px; /* 小型文字 */
+  letter-spacing: 0.5px; /* 微調字距 */
+  text-align: center; /* 文字置中 */
+}
+
+/* 【新增】手機版登入頁 */
+@media (max-width: 600px) {
+  .login-page {
+    min-height: calc(100vh - 64px); /* 扣除手機版導覽列 */
+    padding: 32px 20px; /* 縮小手機外距 */
+  }
+
+  .login-card {
+    padding: 36px 24px; /* 縮小卡片內距 */
+  }
+
+  .login-heading h1 {
+    font-size: 29px; /* 調整手機標題尺寸 */
+  }
+
+  .login-divider {
+    margin: 28px 0; /* 縮小分隔線間距 */
+  }
+
+  .login-content h2 {
+    font-size: 18px; /* 調整次標題 */
+  }
+}
+
+/* 【新增】減少動畫偏好 */
+@media (prefers-reduced-motion: reduce) {
+  .login-button,
+  .login-arrow {
+    transition: none; /* 關閉過渡動畫 */
+  }
+}

@@ -1,71 +1,100 @@
 
-<!-- Todo 頁面主要容器 -->
+<!-- 【修改】Todo 頁面主容器 -->
 <main class="app-shell">
 
-  <!-- 保留原本的標題元件 -->
+  <!-- 保留原本的 Todo 標題 -->
   <app-todo-header [title]="title"></app-todo-header>
 
-  <!-- Todo 工作區 -->
+  <!-- 【修改】主要操作區 -->
   <section class="todo-workspace">
 
-    <!-- 【新增】手動重新整理 API 資料 -->
-    <button
-      type="button"
-      [disabled]="loading() || saving()"
-      (click)="reload()"
-    >
-      重新讀取任務
-    </button>
+    <!-- 【新增】工具列，將重新整理移至右側 -->
+    <div class="page-tools">
 
-    <!-- 【新增】顯示讀取或儲存狀態 -->
+      <!-- 【修改】保留原本重新讀取 API 的功能 -->
+      <button
+        class="reload-btn"
+        type="button"
+        [disabled]="loading() || saving()"
+        (click)="reload()"
+      >
+        <!-- 【新增】重新整理符號 -->
+        <span aria-hidden="true">↻</span>
+        <!-- 【修改】簡化按鈕文字 -->
+        重新整理
+      </button>
+
+    </div>
+
+    <!-- 【修改】統一顯示載入、儲存及錯誤狀態 -->
     @if (loading()) {
-      <p role="status">資料載入中...</p>
+      <!-- 【新增】狀態提示區 -->
+      <p class="status-message" role="status">正在讀取任務...</p>
     }
 
+    <!-- 【修改】保留 API 儲存狀態 -->
     @if (saving()) {
-      <p role="status">資料處理中...</p>
+      <!-- 【新增】狀態提示區 -->
+      <p class="status-message" role="status">正在處理任務...</p>
     }
 
-    <!-- 【新增】顯示 API 錯誤 -->
+    <!-- 【修改】將 API 錯誤訊息改成簡潔提示 -->
     @if (errorMessage()) {
-      <p role="alert">{{ errorMessage() }}</p>
+      <!-- 【新增】錯誤訊息區 -->
+      <div class="error-message" role="alert">
+
+        <!-- 【新增】提示符號 -->
+        <span aria-hidden="true">!</span>
+
+        <!-- 保留 Service 提供的錯誤內容 -->
+        <p>{{ errorMessage() }}</p>
+
+      </div>
     }
 
-    <!-- 【修改】API 載入時暫時隱藏操作區 -->
+    <!-- 保留原本的載入判斷 -->
     @if (!loading()) {
 
+      <!-- 【新增】輸入與統計區 -->
+      <div class="todo-controls">
 
-    <!-- 【修改】傳入 API 儲存狀態及成功新增次數 -->
-    <app-todo-input
-      [saving]="saving()"
-      [createdCount]="createdCount()"
-      (addTodo)="add($event)"
-    ></app-todo-input>
+        <!-- 保留新增任務元件及事件 -->
+        <app-todo-input
+          [saving]="saving()"
+          [createdCount]="createdCount()"
+          (addTodo)="add($event)"
+        ></app-todo-input>
 
+        <!-- 保留統計及篩選元件 -->
+        <app-todo-footer
+          [activeCount]="activeCount()"
+          [completedCount]="completedCount()"
+          [nowStatus]="nowStatus()"
+          [busy]="loading() || saving()"
+          (statusChange)="changeStatus($event)"
+          (deleteCompleted)="deleteCompleted()"
+          (resetTodos)="resetTodos()"
+        ></app-todo-footer>
 
-      <!-- 保留任務統計及篩選 -->
-      <app-todo-footer
-        [activeCount]="activeCount()"
-        [completedCount]="completedCount()"
-        [nowStatus]="nowStatus()"
-        [busy]="loading() || saving()"
-        (statusChange)="changeStatus($event)"
-        (deleteCompleted)="deleteCompleted()"
-        (resetTodos)="resetTodos()"
-      ></app-todo-footer>
+      </div>
 
-      <!-- 保留任務列表及所有操作事件 -->
-      <app-todo-list
-        [todoList]="filterTodoList()"
-        [allCompleted]="allCompleted()"
-        [busy]="loading() || saving()"
-        (changeAllCheckbox)="changeAllCheckbox()"
-        (toggleTodo)="changeCheckbox($event)"
-        (deleteTodo)="delete($event)"
-        (updateTodo)="update($event.id, $event.value)"
-        (cancelUpdateTodo)="cancelUpdate($event)"
-        (editTodo)="edit($event)"
-      ></app-todo-list>
+      <!-- 【新增】獨立的任務清單區 -->
+      <div class="todo-list-section">
+
+        <!-- 保留所有原本的任務功能 -->
+        <app-todo-list
+          [todoList]="filterTodoList()"
+          [allCompleted]="allCompleted()"
+          [busy]="loading() || saving()"
+          (changeAllCheckbox)="changeAllCheckbox()"
+          (toggleTodo)="changeCheckbox($event)"
+          (deleteTodo)="delete($event)"
+          (updateTodo)="update($event.id, $event.value)"
+          (cancelUpdateTodo)="cancelUpdate($event)"
+          (editTodo)="edit($event)"
+        ></app-todo-list>
+
+      </div>
 
     }
 

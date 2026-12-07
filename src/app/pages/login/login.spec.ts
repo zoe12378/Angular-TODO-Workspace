@@ -45,8 +45,7 @@ describe('Login Routing Integration', () => { // 【新增】建立登入路由�
     const redirect = router.parseUrl(router.url); // 【新增】解析重新導向網址
 
     expect(redirect.queryParams['returnUrl']).toBe('/todos'); // 【新增】確認保留原始任務頁網址
-    expect(harness.routeNativeElement?.textContent).toContain('Todo 模擬登入'); // 【新增】確認登入畫面顯示
-
+    expect(harness.routeNativeElement?.querySelector('#login-title')?.textContent).toContain('WELCOME BACK'); // 【修改】確認新版登入頁的主標題
   }); // 【新增】結束第一項測試
 
   it('點擊模擬登入後，應返回原本要進入的頁面', async () => { // 【新增】測試完整登入流程

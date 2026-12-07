@@ -191,5 +191,34 @@ describe('TodoService API Tests', () => { // 【新增】定義 TodoService 測�
 
     }); // 【新增】結束回歸測試
 
+
+    it('應能透過 PATCH 儲存備註與截止日期', () => { // 【新增】驗證詳情儲存功能
+
+      service.updateDetails('1', '記得準備運動鞋', '2027-02-27'); // 【新增】修改第一筆任務
+
+      expect(service.saving()).toBe(true); // 【新增】確認 API 處理中
+      expect(service.todoList()[0].notes).toBe(''); // 【新增】API 回應前不應提前修改本地資料
+
+      const request = httpMock.expectOne(`${apiUrl}/1`); // 【新增】攔截任務詳情 PATCH
+
+      expect(request.request.method).toBe('PATCH'); // 【新增】確認 HTTP 方法
+      expect(request.request.body.notes).toBe('記得準備運動鞋'); // 【新增】確認備註內容
+      expect(request.request.body.dueDate).toBe('2027-02-27'); // 【新增】確認截止日期
+
+      request.flush({ // 【新增】模擬後端成功回應
+        id: '1', // 【新增】保留任務 ID
+        thing: '完成任務一', // 【新增】保留任務名稱
+        completed: false, // 【新增】保留完成狀態
+        notes: '記得準備運動鞋', // 【新增】儲存後的備註
+        dueDate: '2027-02-27' // 【新增】儲存後的日期
+      }); // 【新增】結束 API 回應
+
+      expect(service.todoList()[0].notes).toBe('記得準備運動鞋'); // 【新增】確認備註更新成功
+      expect(service.todoList()[0].dueDate).toBe('2027-02-27'); // 【新增】確認日期更新成功
+      expect(service.saving()).toBe(false); // 【新增】確認儲存狀態恢復
+
+    }); // 【新增】結束測試
+
+
 }); // 結束測試群組
 

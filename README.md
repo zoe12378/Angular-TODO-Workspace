@@ -1,110 +1,164 @@
+# TODO. — Angular Todo Workspace
 
-# Angular Todo Workspace
+以 **Angular 22、TypeScript 與 Angular Signals** 開發的待辦事項應用程式，採用簡約、響應式的介面設計，並結合 REST API 串接、非同步狀態管理、表單驗證、自動化測試與 Firebase Hosting 部署。
 
-使用 Angular 22、TypeScript 與 Angular Signals 開發的待辦事項管理應用程式，重點聚焦於前端工程實務、REST API 串接、非同步狀態處理、自動化測試及 Git 協作流程。
+本專案以實際前端開發流程為核心，除了提供可直接操作的線上展示版本，也保留完整的 REST API 開發模式。
+
+**[Live Demo｜線上體驗](https://angular-todo-zoe.web.app/)** ｜ **[GitHub Repository](https://github.com/zoe12378/Angular-TODO-Workspace)**
+
+---
 
 ## 專案預覽
 
 ![Angular Todo 桌面版](./public/angular-todo.png)
 
-> 本專案使用本機 JSON Server 作為 Mock REST API，目前尚未部署公開後端。
-
-## 技術架構
-
-| 類別 | 技術 |
-|---|---|
-| 前端框架 | Angular 22、TypeScript |
-| 元件架構 | Standalone Components |
-| 狀態管理 | Angular Signals、Computed |
-| 表單驗證 | Reactive Forms |
-| API 串接 | HttpClient、RxJS、REST API |
-| 錯誤處理 | HTTP Interceptor |
-| 模擬驗證 | Mock Authentication、Auth Guard |
-| 模擬後端 | JSON Server |
-| 自動化測試 | Vitest、Angular TestBed、HttpTestingController |
-| CI | GitHub Actions |
-| 版本控制 | Git、GitHub、Pull Request |
+> 線上展示版本使用 localStorage 保存任務資料，不需要啟動後端服務即可操作。
 
 ## 核心功能
 
 ### 任務管理
-
-- 新增、編輯、刪除任務
+- 新增、編輯、刪除待辦事項
 - 切換任務完成狀態
 - 全選、清除已完成任務及批次操作
-- All / Active / Completed 任務篩選
-- 任務詳情與動態路由
-- 表單必填、字數限制與空白處理
+- All / Active / Completed 狀態篩選
+- 顯示未完成及已完成任務數量
 
-### REST API 串接
+### 任務詳情
+- 透過動態路由 `/todos/:id` 查看指定任務
+- 編輯任務備註及截止日期
+- 使用 Reactive Forms 進行表單驗證
+- API 更新成功後同步畫面狀態
+- 支援取消編輯、錯誤提示與資料持久化
 
-使用 Angular HttpClient 呼叫 JSON Server 提供的 REST API。
+### 使用者介面
+- 簡約、響應式網頁設計
+- 首頁、登入頁、任務列表及詳情頁
+- Loading / Saving 狀態提示
+- 儲存期間防止重複提交
+- 自訂 404 頁面
+- Mock Authentication 與路由守衛
 
-| HTTP Method | API | 功能 |
-|---|---|---|
-| GET | `/todos` | 取得所有任務 |
-| POST | `/todos` | 新增任務 |
-| PATCH | `/todos/:id` | 更新指定任務 |
-| DELETE | `/todos/:id` | 刪除指定任務 |
+## 技術架構
 
-透過 RxJS 處理非同步回應，並在 API 操作成功後更新 Signals。
+| 類別 | 使用技術 |
+|---|---|
+| 前端框架 | Angular 22、TypeScript |
+| 元件設計 | Standalone Components |
+| 狀態管理 | Angular Signals、Computed |
+| 表單處理 | Reactive Forms |
+| API 串接 | HttpClient、RxJS、REST API |
+| 錯誤處理 | HTTP Interceptor |
+| 路由管理 | Angular Router、Auth Guard |
+| 模擬後端 | JSON Server |
+| 線上資料儲存 | localStorage |
+| 單元測試 | Vitest、Angular TestBed、HttpTestingController |
+| CI | GitHub Actions |
+| 部署 | Firebase Hosting |
+| 版本控制 | Git、GitHub、Pull Request |
 
-另外實作：
+## 雙模式資料架構
 
-- Loading 與 Saving 狀態
-- 儲存期間停用操作，避免重複提交
-- API 新增成功後才清空輸入框
-- API 失敗後保留使用者輸入
-- 批次操作部分失敗時重新讀取資料
-- HTTP Interceptor 集中辨識常見錯誤狀態
+本專案透過 Angular Dependency Injection 與環境設定切換資料來源，保留 API 串接能力，同時提供不依賴後端的線上展示版本。
 
-### Mock Authentication
-
-使用 AuthService 與 Auth Guard 模擬前端登入流程。
-
-- 預設為未登入狀態
-- 未登入進入 `/todos` 時導向 `/login`
-- 登入後返回原本想進入的頁面
-- 使用 Angular Signals 管理登入狀態
-
-**注意：這是前端模擬驗證功能，並非正式登入系統。**
-
-目前沒有真正的帳號密碼驗證、JWT、後端權限控管或使用者資料隔離。重新整理頁面後，登入狀態會重設。
-
-## 系統資料流程
-
-```mermaid
-flowchart TD
-    A["Todo Components"] --> B["TodoService"]
-    B --> C["TodoApiService"]
-    C --> D["Angular HttpClient"]
-    D --> E["HTTP Interceptor"]
-    E --> F["JSON Server REST API"]
-    F --> E
-    E --> D
-    D --> C
-    C --> B
-    B --> G["Angular Signals"]
-    G --> A
-```
-
-## 專案目錄
+### Development — REST API 模式
 
 ```text
-src/
-├── app/
-│   ├── @models/             # Todo 與 API 資料模型
-│   ├── @service/            # TodoService、TodoApiService、AuthService
-│   ├── guards/              # Auth Guard
-│   ├── interceptors/        # HTTP Error Interceptor
-│   ├── pages/               # Todo、Login、Home 等頁面
-│   ├── todo-input/          # 任務輸入元件與測試
-│   ├── todo-list/           # 任務清單
-│   ├── todo-item/           # 單筆任務
-│   ├── todo-footer/         # 任務統計與操作
-│   └── app.routes.ts        # 路由設定
-└── environments/
-    └── environment.ts       # API 網址設定
+Angular Components
+       ↓
+   TodoService
+       ↓
+  TodoApiService
+       ↓
+ Angular HttpClient
+       ↓
+   JSON Server
+       ↓
+     db.json
+```
+
+本機開發使用 JSON Server 提供 Mock REST API，並透過 HttpClient、RxJS 與 Signals 管理任務資料。
+
+### Production — localStorage 模式
+
+```text
+Angular Components
+       ↓
+   TodoService
+       ↓
+  LocalTodoService
+       ↓
+   localStorage
+```
+
+Production 模式透過 Angular DI 將原本的 API Service 替換為 LocalTodoService。
+
+兩種資料來源提供一致的 CRUD 操作介面，讓主要業務邏輯不需要因部署環境而重新設計。
+
+**線上展示：** https://angular-todo-zoe.web.app/
+
+## REST API 整合
+
+Development 模式使用以下 REST API：
+
+| HTTP Method | Endpoint | 功能 |
+|---|---|---|
+| GET | `/todos` | 取得任務清單 |
+| POST | `/todos` | 新增任務 |
+| PATCH | `/todos/:id` | 更新任務名稱、狀態、備註及截止日期 |
+| DELETE | `/todos/:id` | 刪除指定任務 |
+
+### 非同步處理與可靠性
+
+- 使用 RxJS 管理 HTTP 非同步回應
+- 請求成功後才更新 Angular Signals
+- 區分 Loading 與 Saving 狀態
+- 防止儲存期間重複送出操作
+- 新增失敗時保留輸入內容
+- 批次 API 操作部分失敗時重新同步資料
+- 使用 HTTP Interceptor 集中處理常見 HTTP 錯誤
+
+## Mock Authentication
+
+使用 AuthService、Angular Signals 與 Auth Guard 模擬前端登入流程。
+
+- 未登入時進入受保護頁面，會導向 `/login`
+- 登入後返回原本要求的頁面
+- 支援任務列表與任務詳情路由保護
+- 提供登出操作
+
+> 此功能僅展示前端驗證流程，並非正式身分驗證系統，不具備真正的帳號密碼驗證、JWT 或後端權限控管。
+
+## 自動化測試與 CI
+
+本專案使用 **Vitest、Angular TestBed 與 HttpTestingController** 進行單元測試。
+
+**目前測試成果：44 / 44 Passed（9 個測試檔案）**
+
+測試範圍包含：
+
+- TodoService REST API 操作及非同步狀態
+- API 更新失敗與批次同步處理
+- LocalTodoService CRUD 與資料持久化
+- 任務備註與截止日期更新
+- HTTP Interceptor 錯誤處理
+- TodoInput 表單驗證與防重複提交
+- AuthService 與 Auth Guard
+- 登入後返回原頁面的路由整合
+- TodoDetail 路由及編輯表單
+- App 元件與導覽功能
+
+GitHub Actions 在 Push 或 Pull Request 時執行自動化測試及正式建置。
+
+### 執行測試
+
+```bash
+npm test -- --watch=false
+```
+
+### 正式建置
+
+```bash
+npm run build
 ```
 
 ## 本機安裝與執行
@@ -118,13 +172,13 @@ cd Angular-TODO-Workspace
 
 ### 2. 安裝依賴
 
-請先安裝與本專案相容的 Node.js 及 npm 版本。
+請先安裝與專案相容的 Node.js 及 npm 版本。
 
 ```bash
 npm ci
 ```
 
-### 3. 初始化 Mock API 資料
+### 3. 建立 Mock API 資料
 
 Windows PowerShell：
 
@@ -132,7 +186,7 @@ Windows PowerShell：
 Copy-Item db.example.json db.json
 ```
 
-`db.example.json` 提供空的任務清單：
+初始資料格式：
 
 ```json
 {
@@ -148,9 +202,7 @@ Copy-Item db.example.json db.json
 npx json-server db.json --port 3000
 ```
 
-API 網址：
-
-`http://localhost:3000/todos`
+API 網址：`http://localhost:3000/todos`
 
 ### 5. 啟動 Angular
 
@@ -160,62 +212,70 @@ API 網址：
 npm start
 ```
 
-網站網址：
+網站網址：`http://localhost:4200`
 
-`http://localhost:4200`
+本機 Development 模式預設使用 JSON Server。
 
-進入 `/todos` 時，未登入的使用者會被導向 Mock 登入頁。
+### 6. 使用 Production Demo 模式
 
-## 自動化測試
-
-執行全部單元測試：
+如果只想測試不需要後端的展示版本：
 
 ```bash
-npm test -- --watch=false
+npx ng serve --configuration production
 ```
 
-執行正式建置：
+此模式改用 localStorage 保存資料，不需要啟動 JSON Server。
+
+## 專案目錄
+
+```text
+src/
+├── app/
+│   ├── @models/             # Todo 與 API 資料模型
+│   ├── @service/            # API、localStorage、任務及登入服務
+│   ├── guards/              # Auth Guard
+│   ├── interceptors/        # HTTP Error Interceptor
+│   ├── pages/               # Home、Login、Todo、Detail、404
+│   ├── todo-input/          # 任務輸入與表單驗證
+│   ├── todo-list/           # 任務清單
+│   ├── todo-item/           # 單筆任務
+│   ├── todo-footer/         # 任務統計、篩選及批次操作
+│   ├── app.config.ts        # 應用程式與 DI 設定
+│   └── app.routes.ts        # 路由設定
+└── environments/
+    ├── environment.ts
+    └── environment.production.ts
+```
+
+## 部署
+
+本專案使用 Firebase Hosting 部署 Angular Production Build，並設定 Single Page Application Rewrite，支援 Angular Router 的前端路由。
+
+正式展示網址：
+
+**https://angular-todo-zoe.web.app/**
+
+部署指令：
 
 ```bash
 npm run build
+firebase deploy --only hosting
 ```
-
-目前共包含 31 個測試，涵蓋：
-
-- TodoService API CRUD 與非同步狀態
-- HTTP Interceptor 錯誤處理
-- TodoInput 表單驗證及防重複提交
-- AuthService 登入狀態
-- Auth Guard 路由保護
-- Mock 登入與返回原頁面的整合流程
-- App 根元件與基本導覽
-
-GitHub Actions 會在 Push 或 Pull Request 時自動執行測試與 Build。
-
-## 開發流程
-
-本專案使用 Feature Branch 與 Pull Request 進行版本管理。
-
-- `main`：主要分支
-- `feature/api-integration`：REST API 與工程化功能開發分支
-- Draft Pull Request：功能整合、測試與 Code Review
 
 ## 已知限制
 
-1. JSON Server 僅用於本機模擬 API，並非正式後端。
-2. Mock Authentication 不具備真正的身分驗證或資料存取權限控制。
-3. 登入狀態不會在重新整理後保留。
-4. API 網址目前設定為 `http://localhost:3000`，尚未完成正式環境部署設定。
-5. 批次 API 操作不是資料庫交易，不保證所有請求同時成功或失敗。
+1. Mock Authentication 為前端模擬功能，不提供真正的身分驗證與權限隔離。
+2. 線上版 localStorage 資料僅保存在各自瀏覽器，不會跨裝置或跨使用者同步。
+3. 重新整理頁面後，Mock 登入狀態會重設。
+4. JSON Server 僅用於本機 REST API 開發，不是正式後端。
+5. 批次 REST API 操作不具備資料庫交易的原子性。
 
-## 後續改善方向
+## 開發與版本管理
 
-- 串接具備正式驗證機制的 REST API
-- 加入 JWT / Session 相關前端流程
-- 改善錯誤訊息呈現及資料重新同步體驗
-- 增加端對端測試
-- 完成正式環境設定與公開展示部署
+採用 Feature Branch、Commit 與 Pull Request 管理功能開發，並透過自動化測試確認程式修改沒有破壞既有功能。
+
+開發內容涵蓋 REST API 整合、非同步錯誤處理、UI/UX 優化、資料來源抽換、單元測試與 Firebase Hosting 部署。
 
 ---
 
-本專案以 Angular 前端工程能力為主要展示目標，重點包含 REST API 整合、響應式狀態管理、非同步錯誤處理、自動化測試與團隊協作流程。
+本專案以 **Angular 前端工程實作能力** 為主要展示目標，從元件設計、資料流與 REST API 整合，到測試驗證與線上部署，建立完整的前端開發流程。

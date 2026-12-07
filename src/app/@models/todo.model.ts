@@ -3,6 +3,8 @@ export interface TODO{
   thing: string;
   completed: boolean;
   editing: boolean;
+  notes?: string;
+  dueDate?: string | null;
 }
 
 export enum todoStatus{

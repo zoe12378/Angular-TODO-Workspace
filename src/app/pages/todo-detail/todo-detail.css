@@ -1,0 +1,380 @@
+
+/* 【新增】詳情頁主要容器 */
+.detail-page {
+  width: 100%; /* 使用可用寬度 */
+  max-width: 900px; /* 與 Todo 主頁保持一致 */
+  margin: 0 auto; /* 水平置中 */
+  padding: 52px 24px 80px; /* 設定上下左右留白 */
+}
+
+/* 【新增】標題區 */
+.detail-header {
+  padding-bottom: 24px; /* 保留標題底部距離 */
+  border-bottom: 2px solid #333333; /* 延續原本的深灰分隔線 */
+}
+
+/* 【新增】英文識別 */
+.detail-eyebrow {
+  margin: 0 0 16px; /* 與標題保持距離 */
+  color: #172896; /* 品牌深藍色 */
+  font-size: 12px; /* 小型標籤文字 */
+  letter-spacing: 4px; /* 增加英文間距 */
+}
+
+/* 【新增】頁面大標題 */
+.detail-header h1 {
+  margin: 0; /* 移除預設外距 */
+  color: #191919; /* 深灰黑文字 */
+  font-size: clamp(40px, 6vw, 58px); /* 響應式字級 */
+  font-weight: 700; /* 粗體標題 */
+  line-height: 1.25; /* 控制行高 */
+}
+
+/* 【新增】標題深藍句點 */
+.detail-accent {
+  color: #172896; /* 使用主色 */
+}
+
+/* 【新增】標題下方英文 */
+.detail-subtitle {
+  margin: 16px 0 0; /* 與主標題保持距離 */
+  color: #888883; /* 淡灰文字 */
+  font-size: 12px; /* 小型字體 */
+  letter-spacing: 2px; /* 增加字距 */
+}
+
+/* 【新增】任務內容區 */
+.detail-content {
+  padding: 42px 0; /* 上下留白 */
+  min-height: 220px; /* 避免空狀態高度過低 */
+}
+
+/* 【新增】任務標籤 */
+.detail-label {
+  margin: 0; /* 移除預設外距 */
+  color: #777773; /* 灰色文字 */
+  font-size: 13px; /* 輔助標籤大小 */
+}
+
+/* 【新增】任務名稱 */
+.detail-task h2 {
+  margin: 14px 0 32px; /* 與標籤及狀態區分開 */
+  color: #191919; /* 深灰黑文字 */
+  font-size: clamp(24px, 4vw, 32px); /* 響應式任務名稱 */
+  font-weight: 600; /* 適度加粗 */
+  line-height: 1.5; /* 保留舒適行高 */
+  overflow-wrap: anywhere; /* 避免長文字溢出 */
+}
+
+/* 【新增】狀態排列 */
+.detail-status-row {
+  display: flex; /* 水平排列 */
+  align-items: center; /* 垂直置中 */
+  flex-wrap: wrap; /* 窄螢幕允許換行 */
+  gap: 18px; /* 標籤與狀態間距 */
+  padding-bottom: 36px; /* 與編號分隔 */
+}
+
+/* 【新增】狀態標籤 */
+.detail-status {
+  display: inline-flex; /* 水平排列圓點與文字 */
+  align-items: center; /* 垂直置中 */
+  gap: 8px; /* 圓點與文字間距 */
+  padding: 7px 12px; /* 標籤內距 */
+  border: 1px solid #C7CBE7; /* 淡藍色外框 */
+  background-color: #EEEFFA; /* 淡藍色底 */
+  color: #172896; /* 深藍文字 */
+  font-size: 13px; /* 狀態文字大小 */
+}
+
+/* 【新增】狀態圓點 */
+.status-dot {
+  width: 7px; /* 固定圓點寬度 */
+  height: 7px; /* 固定圓點高度 */
+  border-radius: 50%; /* 設為圓形 */
+  background-color: currentColor; /* 使用狀態文字色 */
+}
+
+/* 【新增】已完成狀態 */
+.detail-status.is-completed {
+  border-color: #C8DDD0; /* 淡綠色邊框 */
+  background-color: #EDF5EF; /* 淡綠底色 */
+  color: #326E48; /* 深綠文字 */
+}
+
+/* 【新增】任務編號 */
+.detail-id {
+  display: flex; /* 水平排列 */
+  justify-content: space-between; /* 標籤左右分開 */
+  align-items: center; /* 垂直置中 */
+  flex-wrap: wrap; /* 避免長 ID 擠出容器 */
+  gap: 12px; /* 保留間距 */
+  padding: 18px 0; /* 上下內距 */
+  border-top: 1px solid #CBCAC4; /* 保留細線條 */
+  border-bottom: 1px solid #CBCAC4; /* 保留細線條 */
+  color: #777773; /* 灰色文字 */
+  font-size: 12px; /* 小型字體 */
+  overflow-wrap: anywhere; /* 避免 UUID 溢出 */
+}
+
+/* 【新增】載入提示 */
+.detail-message {
+  margin: 0; /* 移除預設外距 */
+  color: #777773; /* 灰色文字 */
+  font-size: 14px; /* 說明文字大小 */
+}
+
+/* 【新增】錯誤提示 */
+.detail-error {
+  padding: 18px 20px; /* 內距 */
+  border-left: 3px solid #B15D51; /* 警示色側邊框 */
+  background-color: #F5EAE7; /* 淡紅色底 */
+  color: #79443B; /* 警示文字顏色 */
+}
+
+/* 【新增】錯誤說明 */
+.detail-error p {
+  margin: 10px 0 0; /* 與標題保持距離 */
+  font-size: 13px; /* 輔助文字字級 */
+  line-height: 1.8; /* 舒適行高 */
+}
+
+/* 【新增】任務不存在提示 */
+.detail-empty {
+  padding: 24px 0; /* 上下留白 */
+}
+
+/* 【新增】找不到任務標題 */
+.detail-empty h2 {
+  margin: 0 0 12px; /* 與說明保持距離 */
+  font-size: 24px; /* 次要標題 */
+}
+
+/* 【新增】找不到任務說明 */
+.detail-empty p {
+  margin: 0; /* 移除預設外距 */
+  color: #777773; /* 灰色文字 */
+  font-size: 14px; /* 內文字級 */
+}
+
+/* 【新增】底部導覽區 */
+.detail-footer {
+  display: flex; /* 水平排列 */
+  justify-content: flex-end; /* 返回按鈕靠右 */
+  padding-top: 24px; /* 上方保留距離 */
+}
+
+/* 【新增】返回連結 */
+.back-link {
+  display: inline-flex; /* 箭頭與文字水平排列 */
+  align-items: center; /* 垂直置中 */
+  gap: 12px; /* 箭頭間距 */
+  padding: 12px 18px; /* 連結內距 */
+  border: 1px solid #172896; /* 深藍邊框 */
+  color: #172896; /* 深藍文字 */
+  font-size: 14px; /* 按鈕字級 */
+  text-decoration: none; /* 移除底線 */
+  transition: background-color .2s ease, color .2s ease; /* 平滑互動 */
+}
+
+/* 【新增】返回連結 Hover */
+.back-link:hover {
+  background-color: #172896; /* 深藍背景 */
+  color: #FFFFFF; /* 白色文字 */
+}
+
+/* 【新增】鍵盤焦點 */
+.back-link:focus-visible {
+  outline: 2px solid #172896; /* 顯示焦點 */
+  outline-offset: 4px; /* 保留間距 */
+}
+
+/* 【新增】手機版 */
+@media (max-width: 600px) {
+  .detail-page {
+    padding: 36px 20px 60px; /* 調整手機版留白 */
+  }
+
+  .detail-content {
+    padding: 32px 0; /* 縮小內容上下留白 */
+  }
+
+  .detail-status-row {
+    gap: 12px; /* 縮小狀態間距 */
+  }
+}
+
+
+
+
+
+/* 【新增】日期與完成狀態並排 */
+.detail-meta {
+  display: grid; /* 使用網格排版 */
+  grid-template-columns: repeat(2, minmax(0, 1fr)); /* 兩欄平均分配 */
+  gap: 24px; /* 欄位間距 */
+  margin-bottom: 32px; /* 與下方備註分隔 */
+}
+
+/* 【新增】資訊欄位 */
+.meta-item {
+  display: flex; /* 使用彈性排版 */
+  flex-direction: column; /* 內容垂直排列 */
+  align-items: flex-start; /* 文字靠左 */
+  gap: 12px; /* 標籤與內容間距 */
+}
+
+/* 【新增】日期顯示 */
+.meta-value {
+  margin: 0; /* 移除預設間距 */
+  color: #191919; /* 黑灰文字 */
+  font-size: 16px; /* 日期文字大小 */
+}
+
+/* 【新增】備註顯示區 */
+.detail-notes {
+  padding: 24px 0; /* 上下留白 */
+  border-top: 1px solid #CBCAC4; /* 細線分隔 */
+}
+
+/* 【新增】備註文字 */
+.notes-text {
+  margin: 14px 0 0; /* 與標籤保持距離 */
+  color: #454545; /* 主要內文顏色 */
+  font-size: 15px; /* 備註文字大小 */
+  line-height: 1.9; /* 提升閱讀舒適度 */
+  white-space: pre-wrap; /* 保留使用者輸入的換行 */
+  overflow-wrap: anywhere; /* 避免長文字超出容器 */
+}
+
+/* 【新增】編輯詳情按鈕 */
+.detail-edit-btn {
+  padding: 12px 20px; /* 設定按鈕內距 */
+  border: 1px solid #172896; /* 深藍邊框 */
+  background: #172896; /* 深藍底色 */
+  color: #FFFFFF; /* 白色文字 */
+  font-size: 14px; /* 按鈕字級 */
+}
+
+/* 【新增】編輯按鈕互動 */
+.detail-edit-btn:hover:not(:disabled) {
+  background: #101F70; /* 加深藍色 */
+}
+
+/* 【新增】詳情編輯表單 */
+.detail-form {
+  display: flex; /* 彈性排版 */
+  flex-direction: column; /* 垂直排列 */
+  gap: 24px; /* 表單欄位間距 */
+  padding-top: 24px; /* 與上方內容分隔 */
+  border-top: 1px solid #CBCAC4; /* 保留細線風格 */
+}
+
+/* 【新增】表單欄位容器 */
+.form-field {
+  display: flex; /* 彈性排版 */
+  flex-direction: column; /* 標籤與輸入框垂直排列 */
+  align-items: flex-start; /* 靠左對齊 */
+  gap: 10px; /* 元素間距 */
+}
+
+/* 【新增】表單標籤 */
+.form-field label {
+  color: #454545; /* 深灰色 */
+  font-size: 14px; /* 標籤字級 */
+  font-weight: 500; /* 適度加粗 */
+}
+
+/* 【新增】表單輸入欄位 */
+.form-field textarea,
+.form-field input {
+  width: 100%; /* 占滿容器寬度 */
+  padding: 12px 14px; /* 內距 */
+  border: 1px solid #B9B9B4; /* 灰色邊框 */
+  border-radius: 0; /* 延續方正風格 */
+  background-color: #FFFFFF; /* 白色背景 */
+  color: #191919; /* 文字顏色 */
+  font: inherit; /* 沿用網站字型 */
+  font-size: 15px; /* 輸入文字大小 */
+}
+
+/* 【新增】備註輸入框 */
+.form-field textarea {
+  min-height: 120px; /* 設定基本高度 */
+  resize: vertical; /* 允許垂直調整 */
+  line-height: 1.8; /* 方便輸入多行文字 */
+}
+
+/* 【新增】輸入欄位焦點 */
+.form-field textarea:focus,
+.form-field input:focus {
+  outline: 1px solid #172896; /* 深藍焦點線 */
+  border-color: #172896; /* 深藍邊框 */
+}
+
+/* 【新增】字數及日期說明 */
+.field-hint {
+  align-self: flex-end; /* 說明文字靠右 */
+  color: #888883; /* 淡灰色 */
+  font-size: 12px; /* 小型說明 */
+}
+
+/* 【新增】表單錯誤訊息 */
+.form-error {
+  margin: 0; /* 移除預設外距 */
+  color: #A33B32; /* 警示紅色 */
+  font-size: 13px; /* 輔助字級 */
+}
+
+/* 【新增】表單操作區 */
+.form-actions {
+  display: flex; /* 水平排列 */
+  justify-content: flex-end; /* 按鈕靠右 */
+  gap: 12px; /* 按鈕間距 */
+}
+
+/* 【新增】表單按鈕共用樣式 */
+.form-actions button {
+  min-height: 44px; /* 方便點擊 */
+  padding: 10px 22px; /* 設定內距 */
+  border-radius: 0; /* 方正設計 */
+  font-size: 14px; /* 按鈕字級 */
+}
+
+/* 【新增】取消按鈕 */
+.form-actions .cancel-btn {
+  border: 1px solid #B9B9B4; /* 灰色邊框 */
+  background: transparent; /* 透明背景 */
+  color: #454545; /* 深灰色文字 */
+}
+
+/* 【新增】儲存按鈕 */
+.form-actions .save-btn {
+  border: 1px solid #172896; /* 深藍邊框 */
+  background: #172896; /* 深藍底色 */
+  color: #FFFFFF; /* 白色文字 */
+}
+
+/* 【新增】儲存按鈕 Hover */
+.form-actions .save-btn:hover:not(:disabled) {
+  background: #101F70; /* 深藍色加深 */
+}
+
+/* 【新增】停用狀態 */
+.form-actions button:disabled,
+.detail-edit-btn:disabled {
+  opacity: .5; /* 降低透明度 */
+  cursor: not-allowed; /* 顯示不可點擊 */
+}
+
+/* 【新增】手機版詳情表單 */
+@media (max-width: 600px) {
+  .detail-meta {
+    grid-template-columns: 1fr; /* 改為單欄 */
+    gap: 24px; /* 保持資訊間距 */
+  }
+
+  .form-actions {
+    flex-wrap: wrap; /* 空間不足時允許換行 */
+  }
+}

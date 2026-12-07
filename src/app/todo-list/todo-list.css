@@ -1,53 +1,74 @@
 
-/* TodoList 任務清單最外層容器 */
+/* 【修改】任務清單容器 */
 .todo-list {
-    display: flex;                     /* 啟用 Flexbox 彈性排版 */
-    flex-direction: column;            /* 子元素由上往下垂直排列 */
-    gap: 16px;                         /* 【修正註解】子元素之間保持 16px 間距 */
+  display: flex; /* 啟用彈性排版 */
+  flex-direction: column; /* 由上往下排列 */
+  gap: 14px; /* 全選區與任務清單間距 */
 }
 
-/* 全選功能的工具列 */
+/* 【修改】全選功能區 */
 .list-toolbar {
-    display: flex;                     /* 啟用 Flexbox 彈性排版 */
-    align-items: center;               /* 讓子元素沿交叉軸垂直置中 */
-    padding: 0 16px;                   /* 左右內距 16px，與下方任務內容對齊 */
+  display: flex; /* 水平排列 */
+  align-items: center; /* 垂直置中 */
+  padding: 2px 12px; /* 與下方任務內容對齊 */
 }
 
-/* 全選 Checkbox 與文字的排列 */
+/* 【修改】全選文字與 Checkbox */
 .select-all {
-    display: flex;                     /* 啟用 Flexbox 排版 */
-    flex-direction: row;               /* Checkbox 與文字水平排列 */
-    align-items: center;               /* Checkbox 與文字垂直置中 */
-    gap: 12px;                         /* Checkbox 和文字之間保持 12px */
-    cursor: pointer;                   /* 滑鼠移入時顯示手型游標 */
+  display: inline-flex; /* 水平排列 */
+  align-items: center; /* 垂直置中 */
+  gap: 12px; /* 勾選框與文字間距 */
+  color: #454545; /* 柔和深灰 */
+  font-size: 14px; /* 比任務文字稍小 */
+  cursor: pointer; /* 顯示手型游標 */
 }
 
-/* 全選 Checkbox 的樣式 */
+/* 【修改】全選 Checkbox */
 .select-all input[type="checkbox"] {
-    width: 18px;                       /* 與下方任務 Checkbox 寬度一致 */
-    height: 18px;                      /* 與下方任務 Checkbox 高度一致 */
-    margin: 0;                         /* 移除瀏覽器預設外距 */
-    flex-shrink: 0;                    /* 避免 Checkbox 被壓縮 */
-    accent-color: rgb(23, 40, 150);    /* 設定 Checkbox 的勾選顏色為深藍色 */
+  width: 18px; /* 固定寬度 */
+  height: 18px; /* 固定高度 */
+  margin: 0; /* 移除預設外距 */
+  flex-shrink: 0; /* 避免被壓縮 */
+  accent-color: #172896; /* 保留深藍色 */
+  cursor: pointer; /* 顯示手型游標 */
 }
 
-/* 任務清單 ul 容器 */
+/* 【修改】任務清單 */
 .task-list {
-    padding: 0;                        /* 移除 ul 預設的內距 */
-    margin: 0;                         /* 移除 ul 預設的外距 */
-    list-style: none;                  /* 移除清單項目前方的圓點符號 */
-    border-top: 1px solid gray;        /* 在任務清單上方加入 1px 灰色實線 */
+  margin: 0; /* 移除預設外距 */
+  padding: 0; /* 移除預設內距 */
+  list-style: none; /* 移除列表圓點 */
+  border-top: 1px solid #BDBDB7; /* 保留簡潔分隔線 */
 }
 
-/* 每一筆任務 li */
+/* 【修改】單筆任務 */
 .task-list-item {
-    padding: 16px;                     /* 上下左右內距皆為 16px */
-    border-bottom: 1px solid gray;     /* 在每筆任務下方加入 1px 灰色實線 */
+  padding: 12px; /* 縮小原本 16px 的間距 */
+  border-bottom: 1px solid #BDBDB7; /* 統一分隔線 */
+  transition: background-color 0.2s ease; /* 平滑背景變化 */
 }
 
-/* 沒有任務時顯示的提示區 */
+/* 【新增】任務列 Hover 效果 */
+.task-list-item:hover {
+  background-color: rgba(255, 255, 255, 0.55); /* 非常淡的白色強調 */
+}
+
+/* 【修改】沒有任務時的提示 */
 .empty-state {
-    padding: 5px 0;                    /* 上下內距 5px，左右內距 0 */
-    color: gray;                       /* 將提示文字設定為灰色 */
-    text-align: center;                /* 讓提示文字水平置中 */
+  padding: 36px 16px; /* 增加空狀態留白 */
+  color: #777772; /* 使用柔和灰色 */
+  font-size: 14px; /* 統一說明文字尺寸 */
+  text-align: center; /* 文字置中 */
+  border-bottom: 1px solid #BDBDB7; /* 保持列表結構 */
+}
+
+/* 【新增】手機版微調 */
+@media (max-width: 600px) {
+  .list-toolbar {
+    padding: 2px 8px; /* 縮小左右內距 */
+  }
+
+  .task-list-item {
+    padding: 14px 8px; /* 保持手機版觸控舒適度 */
+  }
 }
