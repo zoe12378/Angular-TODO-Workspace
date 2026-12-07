@@ -31,14 +31,18 @@ export class TodoService { // 定義 TodoService
     this.loadTodos(); // 【修改】改為從 REST API 載入資料
   } // 結束建構子
 
-  private toTodo(data: ApiTodo): TODO { // 【新增】將 API 資料轉換為前端模型
-    return { // 回傳前端 Todo 物件
-      id: data.id, // 保留 API 提供的字串 ID
+  
+  private toTodo(data: ApiTodo): TODO { // 【修改】將 API 任務資料轉換為前端模型
+    return { // 建立前端任務物件
+      id: data.id, // 保留任務 ID
       thing: data.thing, // 保留任務名稱
       completed: data.completed, // 保留完成狀態
-      editing: false // 編輯狀態只在前端管理
+      editing: false, // 編輯狀態由前端管理
+      notes: data.notes ?? '', // 【新增】讀取備註，舊資料沒有備註時使用空字串
+      dueDate: data.dueDate ?? null // 【新增】讀取截止日期，舊資料沒有日期時使用 null
     }; // 結束回傳
-  } // 結束轉換方法
+  } // 結束 toTodo
+
 
   loadTodos(preserveError = false): void { // 【修改】允許重新同步資料時保留錯誤提示
     if (this.loading() || this.saving()) return; // 避免同時發出衝突請求
@@ -110,6 +114,65 @@ export class TodoService { // 定義 TodoService
       } // 結束錯誤處理
     }); // 結束訂閱
   } // 結束 update
+
+
+
+  updateDetails(id: string, notes: string, dueDate: string | null): void { // 【新增】更新任務備註與截止日期
+
+    if (this.loading() || this.saving()) return; // 【新增】載入或儲存期間禁止重複操作
+
+    const target = this._todoList().find(todo => todo.id === id); // 【新增】尋找要修改的任務
+
+    if (!target) { // 【新增】確認任務是否存在
+      this.errorMessage.set('找不到指定任務。'); // 【新增】設定錯誤訊息
+      return; // 【新增】停止操作
+    } // 【新增】結束檢查
+
+    const trimmedNotes = notes.trim(); // 【新增】移除備註前後空白
+
+    if (trimmedNotes.length > 500) { // 【新增】限制備註最多 500 字元
+      this.errorMessage.set('任務備註不可超過 500 個字元。'); // 【新增】顯示驗證錯誤
+      return; // 【新增】停止操作
+    } // 【新增】結束備註驗證
+
+    if (dueDate !== null) { // 【新增】只有設定截止日期時才進行驗證
+      const validFormat = /^\d{4}-\d{2}-\d{2}$/.test(dueDate); // 【新增】確認日期格式是 YYYY-MM-DD
+      const date = new Date(`${dueDate}T00:00:00`); // 【新增】建立本地日期供驗證
+      const validDate = validFormat && !Number.isNaN(date.getTime()) && // 【新增】確認日期可以解析
+        date.getFullYear() === Number(dueDate.slice(0, 4)) && // 【新增】驗證年份一致
+        date.getMonth() + 1 === Number(dueDate.slice(5, 7)) && // 【新增】驗證月份一致
+        date.getDate() === Number(dueDate.slice(8, 10)); // 【新增】驗證日期一致
+
+      if (!validDate) { // 【新增】日期無效時拒絕儲存
+        this.errorMessage.set('請輸入有效的截止日期。'); // 【新增】顯示日期錯誤
+        return; // 【新增】停止操作
+      } // 【新增】結束日期驗證
+    } // 【新增】結束日期檢查
+
+    this.saving.set(true); // 【新增】開始儲存
+    this.errorMessage.set(''); // 【新增】清除舊錯誤
+
+    this.api.updateTodo(id, { // 【新增】使用既有 REST API 發送 PATCH
+      notes: trimmedNotes, // 【新增】更新備註欄位
+      dueDate // 【新增】更新截止日期欄位
+    }).pipe( // 【新增】串接 RxJS 操作
+      finalize(() => this.saving.set(false)) // 【新增】請求結束後恢復操作
+    ).subscribe({ // 【新增】訂閱 API 回應
+      next: updated => { // 【新增】API 成功時更新前端資料
+        this._todoList.update(list => // 【新增】更新 Signal 清單
+          list.map(todo => // 【新增】逐筆檢查
+            todo.id === id ? this.toTodo(updated) : todo // 【新增】只替換更新成功的任務
+          ) // 【新增】結束 map
+        ); // 【新增】結束 Signal 更新
+      }, // 【新增】結束成功處理
+      error: () => { // 【新增】API 失敗時
+        this.errorMessage.set('儲存任務詳情失敗，請稍後再試。'); // 【新增】顯示錯誤訊息
+      } // 【新增】結束錯誤處理
+    }); // 【新增】結束訂閱
+
+  } // 【新增】結束 updateDetails
+
+
 
   changeCheckbox(id: string): void { // 【修改】切換完成狀態
     if (this.loading() || this.saving()) return; // 避免操作衝突

@@ -1,4 +1,31 @@
-<h2>404</h2>
-<p>找不到頁面</p>
-<p>您所請求的頁面不存在，請確認網址是否正確。</p>
-<a routerLink="/">返回首頁</a>
+
+<!-- 【修改】404 頁面主容器 -->
+<main class="not-found-page">
+
+  <!-- 【新增】錯誤頁內容 -->
+  <section class="not-found-content" aria-labelledby="not-found-title">
+
+    <!-- 【新增】英文識別 -->
+    <p class="not-found-eyebrow">PAGE NOT FOUND — 404</p>
+
+    <!-- 【修改】大尺寸錯誤編號 -->
+    <h1 id="not-found-title">404<span>.</span></h1>
+
+    <!-- 【修改】錯誤頁標題 -->
+    <h2>這個頁面好像不在待辦清單裡。</h2>
+
+    <!-- 【修改】錯誤說明 -->
+    <p class="not-found-description">
+      你要找的頁面可能已經移除，或是網址輸入錯誤。
+      沒關係，回到首頁繼續吧。
+    </p>
+
+    <!-- 【修改】保留返回首頁功能 -->
+    <a routerLink="/" class="home-link">
+      返回首頁
+      <span aria-hidden="true">↗</span>
+    </a>
+
+  </section>
+
+</main>

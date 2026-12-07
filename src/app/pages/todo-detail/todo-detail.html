@@ -1,19 +1,200 @@
 
-<!-- 【新增】API 讀取中的狀態 -->
-@if (loading()) {
-  <p>任務資料載入中...</p>
-} @else if (errorMessage()) {
-  <!-- 【新增】API 失敗時不要誤判為找不到任務 -->
-  <p role="alert">{{ errorMessage() }}</p>
-} @else if (todo(); as currentTodo) {
-  <!-- 【修改】從 computed Signal 取得任務 -->
-  <h2>{{ currentTodo.id }}</h2>
-  <p>{{ currentTodo.thing }}</p>
-  <p>{{ currentTodo.completed ? '已完成' : '未完成' }}</p>
-} @else {
-  <!-- 確定載入完成後，才顯示找不到任務 -->
-  <p>找不到這筆任務</p>
-}
+<!-- 【修改】任務詳情主要容器 -->
+<main class="detail-page">
 
-<!-- 保留原本返回列表的連結 -->
-<a routerLink="/todos">返回任務列表</a>
+  <!-- 保留原本的標題區 -->
+  <header class="detail-header">
+
+    <!-- 保留品牌識別 -->
+    <p class="detail-eyebrow">PERSONAL / WORKSPACE</p>
+
+    <!-- 保留頁面標題 -->
+    <h1>任務詳情<span class="detail-accent">.</span></h1>
+
+    <!-- 保留英文副標題 -->
+    <p class="detail-subtitle">TASK DETAILS</p>
+
+  </header>
+
+  <!-- 【修改】詳情內容 -->
+  <section class="detail-content" aria-label="任務資訊">
+
+    <!-- 保留載入提示 -->
+    @if (loading()) {
+
+      <p class="detail-message" role="status">正在讀取任務資料...</p>
+
+    } @else if (errorMessage() && !todo()) {
+
+      <!-- 【修改】讀取失敗時顯示錯誤 -->
+      <div class="detail-error" role="alert">{{ errorMessage() }}</div>
+
+    } @else if (todo(); as currentTodo) {
+
+      <!-- 【新增】任務名稱區 -->
+      <div class="detail-task">
+
+        <!-- 保留任務名稱標籤 -->
+        <p class="detail-label">任務名稱</p>
+
+        <!-- 保留動態任務名稱 -->
+        <h2>{{ currentTodo.thing }}</h2>
+
+      </div>
+
+      <!-- 【新增】截止日期和狀態的雙欄資訊 -->
+      <div class="detail-meta">
+
+        <!-- 【新增】截止日期區 -->
+        <div class="meta-item">
+
+          <!-- 【新增】日期標籤 -->
+          <p class="detail-label">截止日期</p>
+
+          <!-- 【新增】顯示日期或尚未設定 -->
+          <p class="meta-value">{{ currentTodo.dueDate || '尚未設定' }}</p>
+
+        </div>
+
+        <!-- 【新增】完成狀態區 -->
+        <div class="meta-item">
+
+          <!-- 保留狀態標籤 -->
+          <p class="detail-label">目前狀態</p>
+
+          <!-- 保留動態完成狀態 -->
+          <span class="detail-status" [class.is-completed]="currentTodo.completed">
+
+            <!-- 保留狀態圓點 -->
+            <span class="status-dot" aria-hidden="true"></span>
+
+            {{ currentTodo.completed ? '已完成' : '未完成' }}
+
+          </span>
+
+        </div>
+
+      </div>
+
+      <!-- 【新增】非編輯模式 -->
+      @if (!isEditing()) {
+
+        <!-- 【新增】備註顯示區 -->
+        <div class="detail-notes">
+
+          <!-- 【新增】備註標籤 -->
+          <p class="detail-label">任務備註</p>
+
+          <!-- 【新增】顯示備註內容 -->
+          <p class="notes-text">{{ currentTodo.notes || '尚未新增備註' }}</p>
+
+        </div>
+
+        <!-- 【新增】編輯按鈕 -->
+        <button class="detail-edit-btn" type="button" [disabled]="saving()" (click)="startEditing()">
+          編輯詳情
+        </button>
+
+      } @else {
+
+        <!-- 【新增】編輯表單 -->
+        <form class="detail-form" [formGroup]="detailForm" (ngSubmit)="saveDetails()">
+
+          <!-- 【新增】備註表單欄位 -->
+          <div class="form-field">
+
+            <!-- 【新增】備註標籤 -->
+            <label for="taskNotes">任務備註</label>
+
+            <!-- 【新增】備註文字輸入區 -->
+            <textarea
+              id="taskNotes"
+              rows="5"
+              maxlength="500"
+              placeholder="新增這項任務的詳細內容..."
+              formControlName="notes"
+              [readOnly]="saving()"
+            ></textarea>
+
+            <!-- 【新增】顯示剩餘字數資訊 -->
+            <span class="field-hint">{{ detailForm.controls.notes.value.length }} / 500</span>
+
+          </div>
+
+          <!-- 【新增】截止日期欄位 -->
+          <div class="form-field">
+
+            <!-- 【新增】日期標籤 -->
+            <label for="taskDueDate">截止日期</label>
+
+            <!-- 【新增】日期選擇器 -->
+            <input
+              id="taskDueDate"
+              type="date"
+              formControlName="dueDate"
+              [readOnly]="saving()"
+            >
+
+            <!-- 【新增】日期欄位說明 -->
+            <span class="field-hint">選填，可以不設定截止日期。</span>
+
+          </div>
+
+          <!-- 【新增】顯示表單驗證錯誤 -->
+          @if (detailForm.invalid && detailForm.touched) {
+            <p class="form-error" role="alert">請確認備註長度與截止日期格式。</p>
+          }
+
+          <!-- 【新增】顯示 API 儲存錯誤 -->
+          @if (errorMessage()) {
+            <p class="form-error" role="alert">{{ errorMessage() }}</p>
+          }
+
+          <!-- 【新增】表單操作按鈕 -->
+          <div class="form-actions">
+
+            <!-- 【新增】取消編輯 -->
+            <button class="cancel-btn" type="button" [disabled]="saving()" (click)="cancelEditing()">
+              取消
+            </button>
+
+            <!-- 【新增】儲存按鈕 -->
+            <button class="save-btn" type="submit" [disabled]="saving() || detailForm.invalid">
+              {{ saving() ? '儲存中...' : '儲存變更' }}
+            </button>
+
+          </div>
+
+        </form>
+
+      }
+
+    } @else {
+
+      <!-- 保留找不到任務的提示 -->
+      <div class="detail-empty">
+
+        <h2>找不到這筆任務</h2>
+
+        <p>這筆任務可能已被刪除，或網址不正確。</p>
+
+      </div>
+
+    }
+
+  </section>
+
+  <!-- 保留返回任務列表 -->
+  <div class="detail-footer">
+
+    <a routerLink="/todos" class="back-link">
+
+      <span aria-hidden="true">←</span>
+
+      返回任務列表
+
+    </a>
+
+  </div>
+
+</main>
