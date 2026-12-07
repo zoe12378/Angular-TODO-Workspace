@@ -50,3 +50,10 @@ Thumbs.db
 .env
 .env.*
 !.env.example
+
+# 【新增】Firebase 本機部署快取
+.firebase/
+
+# 【新增】本機 AI 工具設定
+.agents/
+skills-lock.json
