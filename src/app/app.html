@@ -1,35 +1,39 @@
 
-<!-- 網站主要導覽列 -->
-<nav class="main-nav">
+<!-- 【修改】全站導覽列 -->
+<nav class="main-nav" aria-label="主要導覽">
 
-  <!-- 首頁 -->
-  <a routerLink="/">首頁</a>
+  <!-- 【新增】左側品牌識別 -->
+  <a class="nav-brand" routerLink="/" aria-label="TODO 首頁">
+    TODO<span>.</span>
+  </a>
 
-  <!-- 任務管理頁 -->
-  <a routerLink="/todos">任務頁</a>
+  <!-- 【修改】右側導覽連結 -->
+  <div class="nav-links">
 
-  <!-- 表單練習頁 -->
-  <a routerLink="/form-practice">表單練習頁</a>
+    <!-- 保留首頁 -->
+    <a routerLink="/">首頁</a>
 
-  <!-- 設定頁 -->
-  <a routerLink="/settings">設定頁</a>
+    <!-- 保留任務頁 -->
+    <a routerLink="/todos">任務頁</a>
 
-  <!-- 【新增】根據登入狀態顯示不同操作 -->
-  @if (isLoggedIn()) {
+    <!-- 【修改】根據登入狀態顯示操作 -->
+    @if (isLoggedIn()) {
 
-    <!-- 【新增】已登入時顯示登出按鈕 -->
-    <button type="button" (click)="logout()">
-      登出
-    </button>
+      <!-- 保留原本登出功能 -->
+      <button type="button" class="nav-action" (click)="logout()">
+        登出
+      </button>
 
-  } @else {
+    } @else {
 
-    <!-- 【新增】未登入時顯示登入連結 -->
-    <a routerLink="/login">登入</a>
+      <!-- 保留登入頁 -->
+      <a routerLink="/login" class="nav-action">登入</a>
 
-  }
+    }
+
+  </div>
 
 </nav>
 
-<!-- Angular Router 顯示目前頁面的元件 -->
+<!-- 保留 Angular Router -->
 <router-outlet></router-outlet>

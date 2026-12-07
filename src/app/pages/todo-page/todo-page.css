@@ -1,18 +1,144 @@
-/* 整個 Todo App 的外層容器 */
+
+/* 【修改】Todo 主頁外層 */
 .app-shell {
-    max-width: 900px;           /* 設定容器最大寬度為 900px */
-    margin: 0 auto;             /* 上下外距為 0，左右自動分配，使容器水平置中 */
-    padding: 32px 24px;         /* 上下內距由 48px 改為 32px，左右維持 24px */
-    display: flex;              /* 啟用 Flexbox 彈性排版 */
-    flex-direction: column;     /* 子元素由上往下垂直排列 */
-    box-sizing: border-box;     /* 元素寬度包含 padding 與 border */
-    width: 100%;                /* 容器占滿可用寬度，但不超過 900px */
+  width: 100%; /* 使用可用寬度 */
+  max-width: 900px; /* 保留原本的內容寬度 */
+  margin: 0 auto; /* 水平置中 */
+  padding: 44px 24px 80px; /* 增加頁面上下留白 */
+  display: flex; /* 啟用彈性排版 */
+  flex-direction: column; /* 垂直排列內容 */
 }
 
-/* Todo App 主要工作區：包含輸入、統計篩選及任務清單 */
+/* 【修改】Todo 工作區 */
 .todo-workspace {
-    display: flex;              /* 啟用 Flexbox 彈性排版 */
-    flex-direction: column;     /* 子元件由上往下垂直排列 */
-    padding: 16px 0;            /* 上下內距 16px，移除左右內距以統一對齊 */
-    gap: 16px;                  /* 子元件間距由 24px 縮小為 16px */
+  display: flex; /* 使用彈性排版 */
+  flex-direction: column; /* 內容垂直排列 */
+  gap: 0; /* 不再使用統一大間距 */
+  padding-top: 18px; /* 與標題分隔 */
+}
+
+/* 【新增】頁面工具列 */
+.page-tools {
+  display: flex; /* 水平排列 */
+  justify-content: flex-end; /* 將重新整理放右側 */
+  align-items: center; /* 垂直置中 */
+  min-height: 28px; /* 保持工具列高度 */
+  margin-bottom: 18px; /* 與下方內容保留距離 */
+}
+
+/* 【新增】重新整理按鈕 */
+.reload-btn {
+  display: inline-flex; /* 圖示與文字水平排列 */
+  align-items: center; /* 垂直置中 */
+  gap: 7px; /* 圖示與文字距離 */
+  padding: 5px 0; /* 保留點擊空間 */
+  border: 0; /* 移除預設邊框 */
+  background: transparent; /* 透明背景 */
+  color: #646460; /* 使用次要文字顏色 */
+  font-size: 13px; /* 小型輔助操作 */
+  cursor: pointer; /* 顯示手型游標 */
+}
+
+/* 【新增】重新整理按鈕 Hover */
+.reload-btn:hover:not(:disabled) {
+  color: #172896; /* Hover 時變成深藍色 */
+}
+
+/* 【新增】重新整理按鈕停用 */
+.reload-btn:disabled {
+  opacity: 0.45; /* 降低透明度 */
+  cursor: not-allowed; /* 顯示停用狀態 */
+}
+
+/* 【新增】重新整理圖示 */
+.reload-btn span {
+  font-size: 19px; /* 放大圖示 */
+  line-height: 1; /* 避免影響高度 */
+}
+
+/* 【新增】載入與儲存提示 */
+.status-message {
+  margin: 0 0 18px; /* 下方保留間距 */
+  color: #646460; /* 使用柔和灰色 */
+  font-size: 13px; /* 小型提示文字 */
+}
+
+/* 【新增】API 錯誤訊息容器 */
+.error-message {
+  display: flex; /* 水平排列圖示與文字 */
+  align-items: flex-start; /* 頂部對齊 */
+  gap: 10px; /* 圖示與文字間距 */
+  padding: 12px 14px; /* 保留內距 */
+  margin-bottom: 22px; /* 與新增區分隔 */
+  border-left: 3px solid #B15D51; /* 使用低調警示色 */
+  background-color: #F5EAE7; /* 淡紅色背景 */
+  color: #79443B; /* 深色警示文字 */
+  font-size: 13px; /* 提示文字大小 */
+  line-height: 1.7; /* 提升可讀性 */
+}
+
+/* 【新增】錯誤圖示 */
+.error-message > span {
+  display: inline-flex; /* 置中符號 */
+  align-items: center; /* 垂直置中 */
+  justify-content: center; /* 水平置中 */
+  flex-shrink: 0; /* 避免圖示被壓縮 */
+  width: 18px; /* 圖示寬度 */
+  height: 18px; /* 圖示高度 */
+  margin-top: 1px; /* 微調對齊 */
+  border: 1px solid currentColor; /* 沿用文字顏色 */
+  border-radius: 50%; /* 圓形提示符號 */
+  font-size: 12px; /* 符號字級 */
+  font-weight: 700; /* 符號加粗 */
+}
+
+/* 【新增】錯誤訊息文字 */
+.error-message p {
+  margin: 0; /* 移除預設段落間距 */
+}
+
+/* 【新增】輸入與統計容器 */
+.todo-controls {
+  display: flex; /* 使用 Flexbox */
+  flex-direction: column; /* 由上往下排列 */
+  gap: 24px; /* 新增區與統計區間距 */
+}
+
+/* 【新增】任務清單區 */
+.todo-list-section {
+  margin-top: 14px; /* 與篩選區保留適當距離 */
+}
+
+/* 【新增】平板與小視窗 */
+@media (max-width: 768px) {
+  .app-shell {
+    padding: 36px 24px 64px; /* 調整平板外距 */
+  }
+
+  .todo-workspace {
+    padding-top: 14px; /* 縮小標題下方間距 */
+  }
+}
+
+/* 【新增】手機版 */
+@media (max-width: 600px) {
+  .app-shell {
+    padding: 28px 20px 56px; /* 保留手機版邊界 */
+  }
+
+  .page-tools {
+    margin-bottom: 16px; /* 縮小工具列間距 */
+  }
+
+  .todo-controls {
+    gap: 22px; /* 適當縮小區塊距離 */
+  }
+
+  .todo-list-section {
+    margin-top: 18px; /* 保留任務清單間距 */
+  }
+
+  .error-message {
+    padding: 12px; /* 避免手機提示框過大 */
+  }
 }

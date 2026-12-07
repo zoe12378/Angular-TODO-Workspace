@@ -1,16 +1,67 @@
 
-<!-- 【新增】Mock 登入頁面 -->
+<!-- 【修改】登入頁最外層 -->
 <main class="login-page">
 
-  <!-- 【新增】登入頁標題 -->
-  <h1>Todo 模擬登入</h1>
+  <!-- 【新增】登入內容區 -->
+  <section class="login-card" aria-labelledby="login-title">
 
-  <!-- 【新增】說明這是前端練習功能 -->
-  <p>這是前端登入流程練習，不需要輸入帳號密碼。</p>
+    <!-- 【新增】品牌識別 -->
+    <div class="login-heading">
 
-  <!-- 【新增】點擊後呼叫 Login 元件的登入方法 -->
-  <button type="button" (click)="login()">
-    模擬登入
-  </button>
+      <!-- 【新增】英文識別文字 -->
+      <p class="login-eyebrow">PERSONAL / WORKSPACE</p>
+
+      <!-- 【修改】登入主標題 -->
+      <h1 id="login-title">WELCOME BACK<span class="accent">.</span></h1>
+
+      <!-- 【新增】簡短說明 -->
+      <p class="login-subtitle">讓我們從今天的待辦事項開始。</p>
+
+    </div>
+
+    <!-- 【新增】細線分隔 -->
+    <div class="login-divider" aria-hidden="true"></div>
+
+    <!-- 【新增】登入介紹 -->
+    <div class="login-content">
+
+      <!-- 【新增】內容標題 -->
+      <h2>準備好開始了嗎？</h2>
+
+      <!-- 【新增】功能說明 -->
+      <p>
+        使用展示模式，立即體驗待辦清單的
+        新增、編輯與進度追蹤。
+      </p>
+
+    </div>
+
+    <!-- 【修改】保留原本的 login() 方法 -->
+    <button
+      class="login-button"
+      type="button"
+      (click)="login()"
+    >
+
+      <!-- 【修改】登入按鈕文字 -->
+      <span>進入我的待辦清單</span>
+
+      <!-- 【新增】按鈕箭頭 -->
+      <span class="login-arrow" aria-hidden="true">↗</span>
+
+    </button>
+
+    <!-- 【新增】展示模式提示 -->
+    <p class="login-note">
+      <span aria-hidden="true">ⓘ</span>
+      展示模式｜無需帳號密碼
+    </p>
+
+  </section>
+
+  <!-- 【新增】頁面底部文字 -->
+  <p class="login-footer">
+    TODO. — Make progress, one task at a time.
+  </p>
 
 </main>

@@ -1,97 +1,150 @@
 
-/* 單筆任務的最外層容器 */
+/* 【修改】單筆任務的主要排列 */
 .todo-row {
-    display: flex;                       /* 啟用 Flexbox 彈性排版 */
-    justify-content: space-between;      /* 讓任務內容靠左，操作按鈕靠右 */
-    align-items: center;                 /* 讓任務內容與操作按鈕垂直置中 */
+  display: flex; /* 使用水平排版 */
+  align-items: center; /* 垂直置中 */
+  justify-content: space-between; /* 左右分配空間 */
+  gap: 16px; /* 任務內容與按鈕保留距離 */
+  min-height: 44px; /* 統一任務列基本高度 */
 }
 
-/* 任務內容區：包含 Checkbox 與任務文字 */
+/* 【修改】勾選框與任務文字 */
 .todo-content {
-    display: flex;                       /* 啟用 Flexbox 彈性排版 */
-    flex: 1;                             /* 占用剩餘空間，讓右側操作按鈕靠右 */
-    align-items: center;                 /* 讓 Checkbox 與任務文字垂直置中 */
-    gap: 12px;                           /* Checkbox 與任務文字之間保持 12px 間距 */
-    min-width: 0;                        /* 允許內容區縮小，避免長文字撐破容器 */
+  display: flex; /* 水平排列 */
+  align-items: center; /* 垂直置中 */
+  flex: 1; /* 使用剩餘空間 */
+  min-width: 0; /* 避免長文字撐開版面 */
+  gap: 14px; /* 勾選框與文字的間距 */
+  cursor: pointer; /* 顯示可點擊狀態 */
 }
 
-/* 單筆任務 Checkbox */
+/* 【修改】任務勾選框 */
 .todo-checkbox {
-    width: 18px;                         /* 設定 Checkbox 寬度為 18px */
-    height: 18px;                        /* 設定 Checkbox 高度為 18px */
-    margin: 0;                           /* 移除瀏覽器預設外距 */
-    flex-shrink: 0;                      /* 避免 Checkbox 被 Flexbox 壓縮 */
-    accent-color: rgb(23, 40, 150);      /* 設定 Checkbox 勾選時的顏色為深藍色 */
+  width: 18px; /* 固定寬度 */
+  height: 18px; /* 固定高度 */
+  margin: 0; /* 移除預設間距 */
+  flex-shrink: 0; /* 避免被壓縮 */
+  accent-color: #172896; /* 保留原本深藍色 */
+  cursor: pointer; /* 顯示手型游標 */
 }
 
-/* 任務文字 */
+/* 【修改】任務文字 */
 .todo-text {
-    font-size: 20px;                     /* 設定任務文字大小為 20px */
-    overflow-wrap: anywhere;             /* 當文字太長時，允許在任意字元間換行 */
-    min-width: 0;                        /* 允許文字區域縮小，避免超出容器 */
+  min-width: 0; /* 允許文字正常換行 */
+  font-size: 17px; /* 從 20px 調整為 17px */
+  font-weight: 400; /* 使用一般字重 */
+  line-height: 1.6; /* 提升閱讀舒適度 */
+  overflow-wrap: anywhere; /* 避免長文字溢出 */
 }
 
-/* 已完成任務的文字樣式 */
+/* 【修改】已完成任務 */
 .completed {
-    text-decoration: line-through;       /* 為已完成任務加上刪除線 */
-    color: #333333;                      /* 將已完成任務的文字設為深灰色 */
+  color: #898989; /* 使用較淡的灰色 */
+  text-decoration: line-through; /* 顯示刪除線 */
+  text-decoration-thickness: 1px; /* 控制刪除線粗細 */
 }
 
-/* 一般模式的操作按鈕容器：包含編輯與刪除 */
+/* 【修改】操作按鈕區 */
 .todo-actions {
-    display: flex;                       /* 啟用 Flexbox 彈性排版 */
-    flex-direction: row;                 /* 讓編輯與刪除按鈕水平排列 */
-    gap: 10px;                           /* 兩顆按鈕之間保持 10px 間距 */
-    flex-shrink: 0;                      /* 避免操作按鈕區域被任務文字壓縮 */
+  display: flex; /* 按鈕水平排列 */
+  align-items: center; /* 垂直置中 */
+  gap: 4px; /* 縮小按鈕間距 */
+  flex-shrink: 0; /* 避免按鈕被壓縮 */
 }
 
-/* 四種操作按鈕的共用樣式：編輯、刪除、儲存、取消 */
-.edit-btn,
-.delete-btn,
+/* 【新增】統一查看、編輯、刪除、儲存、取消的外觀 */
+.todo-actions button,
 .save-btn,
 .cancel-btn {
-    width: 52px;                         /* 統一四顆按鈕的寬度為 52px */
-    min-width: 52px;                     /* 限制按鈕最小寬度，避免小於 52px */
-    padding: 10px 0;                     /* 上下內距 10px，左右內距為 0 */
-    box-sizing: border-box;              /* 按鈕寬度包含 padding 與 border */
-    white-space: nowrap;                /* 避免按鈕文字自動換行 */
-    flex-shrink: 0;                      /* 避免按鈕在 Flexbox 中被壓縮 */
-    border: 0;                           /* 移除瀏覽器預設的按鈕邊框 */
-    cursor: pointer;                     /* 滑鼠移入按鈕時顯示手型游標 */
+  min-width: 48px; /* 設定最小寬度 */
+  min-height: 36px; /* 維持適當點擊範圍 */
+  padding: 7px 10px; /* 設定內距 */
+  border: 1px solid transparent; /* 預留邊框空間 */
+  border-radius: 3px; /* 使用小圓角 */
+  background: transparent; /* 保持極簡背景 */
+  color: #454545; /* 一般操作使用深灰色 */
+  font-size: 14px; /* 統一操作文字尺寸 */
+  white-space: nowrap; /* 避免文字換行 */
+  cursor: pointer; /* 顯示手型游標 */
+  transition: background-color 0.2s ease, color 0.2s ease; /* 平滑切換效果 */
 }
 
-/* 一般模式的編輯與刪除按鈕 */
-.edit-btn,
-.delete-btn {
-    background-color: transparent;       /* 將按鈕背景設定為透明 */
-    color: #191919;                      /* 將按鈕文字設定為深灰黑色 */
+/* 【新增】一般操作的滑鼠移入效果 */
+.todo-actions button:hover:not(:disabled),
+.cancel-btn:hover:not(:disabled) {
+  background-color: #E8E7E2; /* 淡灰色 Hover */
+  color: #172896; /* 強調深藍色 */
 }
 
-/* 編輯模式的排列容器：包含輸入框、儲存與取消按鈕 */
+/* 【新增】刪除按鈕的警示效果 */
+.delete-btn:hover:not(:disabled) {
+  background-color: #F8E9E7; /* 淡紅色背景 */
+  color: #A33B32; /* 深紅色文字 */
+}
+
+/* 【修改】編輯模式排列 */
 .edit-row {
-    display: flex;                       /* 啟用 Flexbox 彈性排版 */
-    align-items: center;                 /* 讓輸入框與操作按鈕垂直置中 */
-    gap: 10px;                           /* 輸入框與按鈕之間保持 10px 間距 */
-    width: 100%;                         /* 讓編輯區占滿父容器的可用寬度 */
-    min-width: 0;                        /* 允許編輯區縮小，避免超出容器 */
+  display: flex; /* 水平排列輸入框與按鈕 */
+  align-items: center; /* 垂直置中 */
+  width: 100%; /* 填滿任務列 */
+  min-width: 0; /* 避免內容溢出 */
+  gap: 8px; /* 統一元素間距 */
 }
 
-/* 編輯任務時使用的輸入框 */
+/* 【修改】編輯輸入框 */
 .edit-input {
-    flex: 1;                             /* 占用扣除按鈕與間距後的剩餘空間 */
-    min-width: 0;                        /* 允許輸入框縮小，避免擠壓操作按鈕 */
-    padding: 12px;                       /* 設定輸入框四周內距皆為 12px */
-    border: 1px solid gray;              /* 設定 1px 灰色實線邊框 */
+  flex: 1; /* 占用剩餘寬度 */
+  min-width: 0; /* 支援窄螢幕 */
+  min-height: 40px; /* 統一輸入高度 */
+  padding: 8px 12px; /* 設定內距 */
+  border: 1px solid #A7A7A2; /* 柔和灰色邊框 */
+  border-radius: 2px; /* 保留方正風格 */
+  background-color: #FFFFFF; /* 白色背景 */
+  font-size: 16px; /* 編輯時方便閱讀 */
 }
 
-/* 編輯模式的儲存按鈕 */
+/* 【修改】儲存按鈕 */
 .save-btn {
-    background-color: rgb(23, 40, 150);  /* 將儲存按鈕背景設定為深藍色 */
-    color: white;                        /* 將儲存按鈕文字設定為白色 */
+  background-color: #172896; /* 保留品牌深藍色 */
+  color: #FFFFFF; /* 白色文字 */
 }
 
-/* 編輯模式的取消按鈕 */
-.cancel-btn {
-    background-color: transparent;       /* 將取消按鈕背景設定為透明 */
-    color: #191919;                      /* 將取消按鈕文字設定為深灰黑色 */
+/* 【新增】儲存按鈕滑鼠移入效果 */
+.save-btn:hover:not(:disabled) {
+  background-color: #102070; /* 深藍色加深 */
+}
+
+/* 【新增】操作停用狀態 */
+.todo-row button:disabled {
+  opacity: 0.45; /* 降低視覺強度 */
+  cursor: not-allowed; /* 顯示停用游標 */
+}
+
+/* 【新增】手機版任務排列 */
+@media (max-width: 600px) {
+  .todo-row {
+    flex-wrap: wrap; /* 空間不足時允許換行 */
+    gap: 8px; /* 縮小手機版間距 */
+  }
+
+  .todo-content {
+    flex-basis: 100%; /* 任務文字獨占一行 */
+  }
+
+  .todo-text {
+    font-size: 16px; /* 手機版使用較小字體 */
+  }
+
+  .todo-actions {
+    width: 100%; /* 操作區使用完整寬度 */
+    justify-content: flex-end; /* 按鈕靠右 */
+  }
+
+  .edit-row {
+    flex-wrap: wrap; /* 編輯模式允許換行 */
+  }
+
+  .edit-input {
+    flex-basis: 100%; /* 編輯輸入框獨占一行 */
+  }
 }

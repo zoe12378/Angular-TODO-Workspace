@@ -1,1 +1,204 @@
-<p>home works!</p>
+
+<!-- 【新增】首頁主要內容 -->
+<main class="home-page">
+
+  <!-- 【新增】首頁主視覺 -->
+  <section class="hero" aria-labelledby="hero-title">
+
+    <!-- 【新增】左側文字內容 -->
+    <div class="hero-content">
+
+      <!-- 【新增】英文識別文字 -->
+      <p class="eyebrow">MAKE EVERY DAY COUNT — 001</p>
+
+      <!-- 【新增】主要標題 -->
+      <h1 id="hero-title" class="hero-title">
+        把想做的事，<br>
+        一件一件完成<span class="accent">.</span>
+      </h1>
+
+      <!-- 【新增】首頁簡短介紹 -->
+      <p class="hero-description">
+        簡單記下待辦事項，專注眼前的每一步。<br>
+        讓每一天的進度，都看得見。
+      </p>
+
+      <!-- 【新增】主要操作按鈕 -->
+      <div class="hero-actions">
+
+        <!-- 【新增】前往 Todo 頁面，未登入會由 Guard 導向登入 -->
+        <a class="primary-btn" routerLink="/todos">
+          開始使用
+          <span aria-hidden="true">↗</span>
+        </a>
+
+        <!-- 【新增】前往下方功能介紹 -->
+        <a class="secondary-btn" href="#features">
+          了解功能
+        </a>
+
+      </div>
+
+    </div>
+
+    <!-- 【新增】右側 Todo 視覺示意，不連接真實任務資料 -->
+    <div class="hero-preview" aria-label="Todo 介面示意">
+
+      <!-- 【新增】示意卡片上方 -->
+      <div class="preview-heading">
+
+        <!-- 【新增】示意卡片標題 -->
+        <span class="preview-label">TODAY'S LIST</span>
+
+        <!-- 【新增】純裝飾日期識別 -->
+        <span class="preview-index">01 / 03</span>
+
+      </div>
+
+      <!-- 【新增】示意待辦項目 -->
+      <div class="preview-task">
+
+        <!-- 【新增】已完成圖示 -->
+        <span class="preview-check is-done" aria-hidden="true">✓</span>
+
+        <!-- 【新增】示意文字 -->
+        <span class="preview-done">整理今天的待辦事項</span>
+
+      </div>
+
+      <!-- 【新增】示意待辦項目 -->
+      <div class="preview-task">
+
+        <!-- 【新增】未完成圖示 -->
+        <span class="preview-check" aria-hidden="true"></span>
+
+        <!-- 【新增】示意文字 -->
+        <span>專注完成重要的事情</span>
+
+      </div>
+
+      <!-- 【新增】示意待辦項目 -->
+      <div class="preview-task">
+
+        <!-- 【新增】未完成圖示 -->
+        <span class="preview-check" aria-hidden="true"></span>
+
+        <!-- 【新增】示意文字 -->
+        <span>為明天做好準備</span>
+
+      </div>
+
+      <!-- 【新增】預覽卡片底部 -->
+      <div class="preview-footer">
+
+        <!-- 【新增】顯示範例進度 -->
+        <span>PROGRESS</span>
+
+        <!-- 【新增】範例完成比例 -->
+        <strong>01 / 03</strong>
+
+      </div>
+
+      <!-- 【新增】範例進度條 -->
+      <div class="progress-track">
+
+        <!-- 【新增】範例進度填滿區域 -->
+        <div class="progress-fill"></div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- 【新增】功能介紹區 -->
+  <section id="features" class="features" aria-labelledby="features-title">
+
+    <!-- 【新增】區塊標題 -->
+    <div class="section-heading">
+
+      <!-- 【新增】英文小標 -->
+      <p class="eyebrow">SIMPLE BY DESIGN</p>
+
+      <!-- 【新增】功能介紹標題 -->
+      <h2 id="features-title">簡單一點，更有效率。</h2>
+
+    </div>
+
+    <!-- 【新增】三個核心功能 -->
+    <div class="feature-grid">
+
+      <!-- 【新增】記錄待辦功能 -->
+      <article class="feature-item">
+
+        <!-- 【新增】功能序號 -->
+        <span class="feature-number">01 /</span>
+
+        <!-- 【新增】功能名稱 -->
+        <h3>記錄待辦</h3>
+
+        <!-- 【新增】功能說明 -->
+        <p>隨時新增、編輯待辦事項，把腦中的計畫整理清楚。</p>
+
+      </article>
+
+      <!-- 【新增】掌握進度功能 -->
+      <article class="feature-item">
+
+        <!-- 【新增】功能序號 -->
+        <span class="feature-number">02 /</span>
+
+        <!-- 【新增】功能名稱 -->
+        <h3>掌握進度</h3>
+
+        <!-- 【新增】功能說明 -->
+        <p>快速切換全部、未完成與已完成事項，掌握每一天的節奏。</p>
+
+      </article>
+
+      <!-- 【新增】完成目標功能 -->
+      <article class="feature-item">
+
+        <!-- 【新增】功能序號 -->
+        <span class="feature-number">03 /</span>
+
+        <!-- 【新增】功能名稱 -->
+        <h3>完成目標</h3>
+
+        <!-- 【新增】功能說明 -->
+        <p>完成一項就勾選一項，讓努力變成看得見的進度。</p>
+
+      </article>
+
+    </div>
+
+  </section>
+
+  <!-- 【新增】首頁底部引導區 -->
+  <section class="home-cta">
+
+    <!-- 【新增】引導標題 -->
+    <h2>準備好開始了嗎？</h2>
+
+    <!-- 【新增】引導說明 -->
+    <p>從今天的一件小事開始。</p>
+
+    <!-- 【新增】前往 Todo -->
+    <a routerLink="/todos" class="text-link">
+      開始我的待辦清單 <span aria-hidden="true">↗</span>
+    </a>
+
+  </section>
+
+  <!-- 【新增】首頁頁尾 -->
+  <footer class="home-footer">
+
+    <!-- 【新增】網站品牌 -->
+    <span>TODO.</span>
+
+    <!-- 【新增】品牌標語 -->
+    <span>Make progress, one task at a time.</span>
+
+  </footer>
+
+</main>

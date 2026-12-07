@@ -1,0 +1,96 @@
+
+/* 【新增】全站主要導覽 */
+.main-nav {
+  display: flex; /* 左右排列 */
+  align-items: center; /* 垂直置中 */
+  justify-content: space-between; /* 品牌與連結分開 */
+  min-height: 72px; /* 設定導覽高度 */
+  padding: 0 max(28px, calc((100vw - 1064px) / 2)); /* 與首頁內容對齊 */
+  border-bottom: 1px solid #DEDDD8; /* 淡灰分隔線 */
+}
+
+/* 【新增】品牌文字 */
+.nav-brand {
+  color: #191919; /* 黑色文字 */
+  font-size: 24px; /* 品牌字級 */
+  font-weight: 800; /* 品牌加粗 */
+  letter-spacing: -1px; /* 緊湊字距 */
+  text-decoration: none; /* 移除底線 */
+}
+
+/* 【新增】品牌深藍句點 */
+.nav-brand span {
+  color: #172896; /* 使用品牌深藍色 */
+}
+
+/* 【新增】導覽連結容器 */
+.nav-links {
+  display: flex; /* 水平排列 */
+  align-items: center; /* 垂直置中 */
+  gap: 28px; /* 控制連結間距 */
+}
+
+/* 【新增】導覽連結與按鈕 */
+.nav-links a,
+.nav-links button {
+  color: #454545; /* 深灰文字 */
+  font-size: 14px; /* 統一導覽字級 */
+  font-weight: 500; /* 適當字重 */
+  text-decoration: none; /* 移除連結底線 */
+}
+
+/* 【新增】導覽一般連結互動 */
+.nav-links a:hover {
+  color: #172896; /* Hover 時顯示深藍色 */
+}
+
+/* 【新增】登入與登出按鈕 */
+.nav-links .nav-action {
+  display: inline-flex; /* 讓文字置中 */
+  align-items: center; /* 垂直置中 */
+  justify-content: center; /* 水平置中 */
+  min-height: 36px; /* 設定按鈕高度 */
+  padding: 0 16px; /* 左右內距 */
+  border: 1px solid #172896; /* 深藍邊框 */
+  background: transparent; /* 透明背景 */
+  color: #172896; /* 深藍文字 */
+  cursor: pointer; /* 可點擊游標 */
+}
+
+/* 【新增】導覽操作按鈕 Hover */
+.nav-links .nav-action:hover {
+  background-color: #172896; /* Hover 時改成深藍背景 */
+  color: #FFFFFF; /* 白色文字 */
+}
+
+/* 【新增】導覽鍵盤焦點 */
+.main-nav a:focus-visible,
+.main-nav button:focus-visible {
+  outline: 2px solid #172896; /* 顯示焦點外框 */
+  outline-offset: 4px; /* 保留焦點間距 */
+}
+
+/* 【新增】手機版導覽 */
+@media (max-width: 600px) {
+  .main-nav {
+    min-height: 64px; /* 縮小導覽高度 */
+    padding: 0 20px; /* 縮小左右內距 */
+  }
+
+  .nav-brand {
+    font-size: 21px; /* 調整品牌字級 */
+  }
+
+  .nav-links {
+    gap: 12px; /* 縮小連結間距 */
+  }
+
+  .nav-links a,
+  .nav-links button {
+    font-size: 13px; /* 調整手機版字級 */
+  }
+
+  .nav-links .nav-action {
+    padding: 0 10px; /* 縮小按鈕內距 */
+  }
+}
